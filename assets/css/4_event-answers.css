@@ -1,0 +1,1014 @@
+/* 4_event-answers.css — nivå 4-modul för POC:en "sidan som svarar på allt folk
+   söker" (TASK-0257, issue 13). Ett kort per fråga: frågan är rubriken, svaret
+   står direkt under. Bara variabler ur 1_colours.css, inga egna färger. */
+
+/* Flikar som 4_flik-event-template-tabs.css inte känner till. */
+#tab-tickets:checked ~ .event-tab-panels #panel-tickets,
+#tab-facts:checked ~ .event-tab-panels #panel-facts { display: block; }
+
+body.event-answers-page #tab-tickets:checked ~ .event-tablist label[for="tab-tickets"],
+body.event-answers-page #tab-facts:checked ~ .event-tablist label[for="tab-facts"] {
+  background: var(--os-surface);
+  border: 1px solid var(--theme, var(--os-primary));
+  color: var(--theme, var(--os-primary));
+}
+body.event-answers-page #tab-tickets:checked ~ .event-tablist label[for="tab-tickets"] small,
+body.event-answers-page #tab-facts:checked ~ .event-tablist label[for="tab-facts"] small {
+  color: var(--theme, var(--os-primary));
+}
+
+/* Fem flikar ryms inte bredvid varandra på en telefon: listan rullar i sidled
+   och varje flik behåller sin bredd. */
+@media (max-width: 960px) {
+  body.event-answers-page .event-tablist--titled .event-tab-label { flex: 0 0 auto; }
+}
+
+/* Flikens rubrik: en liten etikett över korten. */
+body.event-answers-page .event-answers__heading {
+  margin: 0 0 12px;
+  color: var(--os-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Nyckeltalen ligger först i varje flik och tar hela raden. */
+body.event-answers-page .event-answers__kpis { grid-column: 1 / -1; }
+/* Telefon: två nyckeltal i bredd, så att raden inte blir fem skärmhöjder lång. */
+@media (max-width: 960px) {
+  body.event-answers-page .event-answers__kpis .event-stat-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Frågan är kortets rubrik. */
+body.event-answers-page .event-answer > summary { align-items: flex-start; }
+body.event-answers-page .event-answer__q {
+  margin: 0;
+  color: var(--os-ink);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+body.event-answers-page .event-answer .event-op-card__body p {
+  margin: 0;
+  color: var(--os-ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Ett brett kort tar hela raden (mästartabellen, översikten över biljettvägar). */
+body.event-answers-page .event-answer--wide { grid-column: 1 / -1; }
+
+body.event-answers-page .event-answer__table caption {
+  padding-bottom: 8px;
+  color: var(--os-muted);
+  font-size: 12px;
+  text-align: left;
+}
+body.event-answers-page .event-answer__score {
+  color: var(--os-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* Telefon: tabellen ska rymmas i kortet utan att rulla i sidled. Finalsiffrorna
+   bryts under namnet och kolumnerna delar bredden lika. */
+@media (max-width: 960px) {
+  body.event-answers-page .event-answer__table { table-layout: fixed; width: 100%; }
+  body.event-answers-page .event-answer__table th:first-child { width: 44px; }
+  body.event-answers-page .event-answer__table th,
+  body.event-answers-page .event-answer__table td { padding-left: 4px; padding-right: 4px; overflow-wrap: anywhere; }
+  body.event-answers-page .event-answer__score { display: block; white-space: normal; }
+}
+
+/* Partnerlänkarna under ett köpsvar. */
+body.event-answers-page .event-answer__buys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: auto;
+}
+/* En partnerlänk är en knapp: fylld, rundad, med ikon. Den ska inte gå att
+   förväxla med text eller med källraden under. */
+body.event-answers-page a.event-answer__buy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 14px 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--os-primary);
+  color: var(--os-surface);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+body.event-answers-page a.event-answer__buy:hover,
+body.event-answers-page a.event-answer__buy:focus-visible {
+  color: var(--os-surface);
+  filter: brightness(1.08);
+  text-decoration: none;
+}
+body.event-answers-page .event-answer__buy .os-icon { width: 18px; height: 18px; margin: 0; flex: 0 0 auto; }
+
+/* Flikens rubrikrad: rubriken till vänster, partnerknapparna till höger, så
+   att de syns utan att rutan rullas. */
+body.event-answers-page .event-answers__headrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin: 0 0 12px;
+}
+body.event-answers-page .event-answers__headrow .event-answers__heading { margin: 0; }
+body.event-answers-page .event-answers__ctas { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+body.event-answers-page .event-answers__ctas small { color: var(--os-muted); font-size: 12px; }
+
+/* Varför varje område är bra att bo i under eventet. */
+body.event-answers-page .event-answers__areas {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--os-muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+body.event-answers-page .event-answers__areas strong { color: var(--os-ink); margin-right: 6px; }
+
+/* Hotellsökningen tar två av tre kolumner på bred skärm. */
+@media (min-width: 961px) {
+  body.event-answers-page .event-answers__stay { grid-column: span 2; }
+}
+
+body.event-answers-page .event-answers__disclosure { margin: 12px 0 0; }
+
+/* Källraden: sist i kortet, liten och dämpad, så att svaret förblir det man läser. */
+body.event-answers-page .event-answer .event-op-card__body p.event-answer__sources,
+body.event-answers-page .event-answers__datesource {
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--os-line);
+  color: var(--os-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+body.event-answers-page .event-answer__buys + .event-answer__sources { margin-top: 0; }
+body.event-answers-page .event-answer .event-op-card__body > p.event-answer__sources:not(.event-answer__buys ~ *) { margin-top: auto; }
+body.event-answers-page .event-answer__sources a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+body.event-answers-page .event-answer__sources a:hover { color: var(--os-ink); }
+body.event-answers-page .event-answers__datesource { margin-top: 12px; border-top: 0; padding-top: 0; }
+
+/* Årssidan: citatet datumet vilar på, ordagrant, med källan under. */
+body.event-answers-page .event-answers__quote {
+  margin: 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--theme, var(--os-primary));
+  background: var(--os-soft);
+  border-radius: 0 10px 10px 0;
+}
+body.event-answers-page .event-answers__quote p { margin: 0; color: var(--os-ink); font-size: 14px; line-height: 1.45; }
+body.event-answers-page .event-answers__quote cite { display: block; margin-top: 4px; color: var(--os-muted); font-size: 12px; font-style: normal; }
+body.event-answers-page .event-answers__quote cite a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Länkarna till hubbens svar. */
+body.event-answers-page .event-answers__hublinks { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+
+/* Årets tabeller. På telefon rullar en bred tabell i sidled inuti kortet;
+   sidan själv gör det inte. */
+body.event-answers-page .event-answers__yeartable .event-answer__table th,
+body.event-answers-page .event-answers__yeartable .event-answer__table td { vertical-align: top; }
+/* Telefon: ingen årstabell rullar i sidled. En tabell med två kolumner bryter
+   texten. En bredare tabell (--stack) staplas: raden blir ett block med dagen
+   som rubrik och varje cell under sin kolumnrubrik (data-label). */
+@media (max-width: 960px) {
+  body.event-answers-page .event-answers__yeartable .event-answer__table { table-layout: auto; width: 100%; }
+  body.event-answers-page .event-answers__yeartable .event-answer__table th:first-child { width: auto; }
+  body.event-answers-page .event-answers__yeartable .event-answer__table--stack,
+  body.event-answers-page .event-answers__yeartable .event-answer__table--stack tbody { display: block; }
+  body.event-answers-page .event-answers__yeartable .event-answer__table--stack thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  body.event-answers-page .event-answers__yeartable .event-answer__table--stack tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--os-line);
+  }
+  body.event-answers-page .event-answers__yeartable .event-answer__table--m3 tr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body.event-answers-page .event-answers__yeartable .event-answer__table--stack th[scope="row"] { grid-column: 1 / -1; padding: 0; border: 0; text-align: left; }
+  body.event-answers-page .event-answers__yeartable .event-answer__table--stack td { display: block; padding: 0; border: 0; font-size: 13px; }
+  body.event-answers-page .event-answers__yeartable .event-answer__table--stack td:empty { display: none; }
+  body.event-answers-page .event-answers__yeartable .event-answer__table--stack td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--os-muted);
+    font-size: 11px;
+    line-height: 1.3;
+  }
+}
+
+/* Årsraden: hubben och varje upplaga, överst i Champions-fliken och på årssidorna. */
+body.event-answers-page .event-tab-panel > .event-year-nav { margin: 0 0 12px; }
+
+/* ── Allt ryms utan scroll (Anders 2026-11-27) ───────────────────────────────
+   Varje fråga, nyckeltal och diagram är en stängd drop down. Stängd är den en
+   rad; öppen fälls den ut på plats och skjuter resten nedåt. Bara en är öppen i taget (name-gruppen i html). */
+body.event-answers-page .event-tab-panel .event-op-row.event-answers { gap: 5px; align-items: start; }
+body.event-answers-page .event-tab-panel .event-answers details.event-op-card { display: block; margin: 0; min-width: 0; padding: 0; }
+body.event-answers-page .event-tab-panel .event-answers details.event-op-card > .event-op-card__body { padding: 12px 14px 14px; }
+body.event-answers-page .event-answers__headrow { margin-bottom: 6px; }
+body.event-answers-page .event-tab-panel > .event-year-nav { margin-bottom: 6px; }
+body.event-answers-page .event-answers__disclosure,
+body.event-answers-page .event-answers__datesource { margin-top: 6px; font-size: 11px; }
+body.event-answers-page .event-answers details.event-op-card > summary {
+  min-height: 0;
+  margin: 0;
+  padding: 4px 10px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+body.event-answers-page .event-answers details.event-op-card > summary .event-answer__q { font-size: 13px; }
+body.event-answers-page .event-answers details.event-op-card > summary .event-op-card__icon .os-icon { width: 16px; height: 16px; }
+
+/* Nyckeltalen: en rad rutor, värdet syns, resten under drop down. */
+body.event-answers-page .event-answers__kpis {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 6px;
+  margin: 0;
+}
+body.event-answers-page .event-answers__kpi {
+  min-width: 0;
+  border: 1px solid var(--os-line);
+  border-radius: 10px;
+  background: var(--os-soft);
+}
+body.event-answers-page div.event-answers__kpi,
+body.event-answers-page .event-answers__kpi > summary {
+  display: grid;
+  gap: 1px;
+  padding: 6px 10px;
+  list-style: none;
+}
+body.event-answers-page .event-answers__kpi > summary { cursor: pointer; }
+body.event-answers-page .event-answers__kpi > summary::-webkit-details-marker { display: none; }
+body.event-answers-page .event-answers__kpi span {
+  color: var(--os-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.event-answers-page .event-answers__kpi strong {
+  color: var(--os-ink);
+  font-size: 16px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.event-answers-page .event-answers__kpi-more { display: grid; gap: 8px; padding: 0 10px 10px; color: var(--os-ink); font-size: 14px; line-height: 1.45; }
+body.event-answers-page .event-answers__kpi-more p { margin: 0; }
+body.event-answers-page .event-answers__kpi-from { color: var(--os-muted); font-size: 12px; }
+
+@media (min-width: 961px) {
+  body.event-answers-page .event-tab-panel .event-op-row.event-answers { grid-template-columns: minmax(0, 1fr); }
+  body.event-answers-page .event-answers__cols { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  body.event-answers-page .event-answers details.event-op-card:not([open]),
+  body.event-answers-page .event-answers details.event-op-card:not([open]).event-answer--wide,
+  body.event-answers-page .event-answers details.event-op-card:not([open]).event-answers__stay { grid-column: auto; }
+  body.event-answers-page .event-answers details.event-op-card:not([open]) > summary .event-answer__q,
+  body.event-answers-page .event-answers details.event-op-card:not([open]) > summary {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  body.event-answers-page .event-answers details.event-op-card:not([open]) > summary .event-answer__q { min-width: 0; flex: 1 1 auto; }
+  /* Öppen: fälls ut på plats och skjuter raderna under nedåt (Anders
+     2026-11-27: "jag vill att den pushar nedåt, inte blir ny stor box").
+     Den öppna tar hela radens bredd, så att svaret blir några rader och inte
+     en hög spalt. Fliken rullar inuti sig själv om det öppna inte ryms. */
+  body.event-answers-page .event-answers details.event-op-card[open] { border-color: var(--theme, var(--os-primary)); }
+  body.event-answers-page .event-answers__kpis { align-items: start; }
+}
+
+@media (max-width: 960px) {
+  body.event-answers-page .event-answers__kpis { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.event-answers-page .event-answers__kpi[open] { grid-column: 1 / -1; }
+}
+
+/* Sajtens kort går inte att fälla ihop på bred skärm (pointer-events: none på
+   summary). Här är varje kort en drop down, så raden måste gå att klicka. */
+body.event-answers-page .event-tab-panel .event-answers details.event-op-card > summary,
+body.event-answers-page .event-tab-panel .event-answers__kpi > summary {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Spalterna: varje spalt är en egen stapel av frågor. En öppnad fråga växer
+   på sin plats och skjuter bara frågorna under sig i samma spalt nedåt. */
+body.event-answers-page .event-answers__cols { display: grid; gap: 5px; align-items: start; min-width: 0; }
+body.event-answers-page .event-answers__col { display: grid; gap: 5px; min-width: 0; }
+body.event-answers-page .event-answers details.event-op-card[open] > summary { color: var(--theme, var(--os-primary)); }
+body.event-answers-page .event-answers details.event-op-card[open] > summary .event-answer__q { color: inherit; }
+
+/* Raden med nyckeltal och breda rutor (diagram, tabell, hotellsökning). En
+   öppnad bred ruta tar hela raden under de andra. */
+body.event-answers-page .event-tab-panel .event-answers__kpis { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 5px; }
+body.event-answers-page .event-answers__kpis > * { flex: 1 1 0; min-width: 0; }
+body.event-answers-page .event-answers__kpis > details.event-op-card > summary { min-height: 45px; }
+body.event-answers-page .event-answers__kpis > details.event-op-card[open] { flex: 1 1 100%; order: 2; }
+@media (max-width: 960px) {
+  body.event-answers-page .event-answers__kpis > * { flex: 1 1 40%; }
+  body.event-answers-page .event-answers__kpis > details[open] { flex: 1 1 100%; }
+}
+
+/* ── Consultants granskning 2026-11-27 ───────────────────────────────────────
+   Större svarsyta, inga klippta frågor eller etiketter, kontrast minst 4,5,
+   tryckyta minst 44 px på telefon. */
+
+/* Ingen fråga och ingen etikett klipps: texten bryts. */
+body.event-answers-page .event-tab-panel .event-answers details.event-op-card > summary,
+body.event-answers-page .event-tab-panel .event-answers details.event-op-card > summary .event-answer__q,
+body.event-answers-page .event-answers__kpi span,
+body.event-answers-page .event-answers__kpi strong {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+}
+body.event-answers-page .event-answers__kpi span { font-size: 12px; letter-spacing: 0.02em; line-height: 1.25; }
+
+/* Kontrast: temafärgen som text blandas mot bläcket, så att den klarar 4,5
+   mot ytan i både ljust och mörkt läge. */
+body.event-answers-page {
+  --answers-accent-text: color-mix(in srgb, var(--theme, var(--os-primary)) 60%, var(--os-ink));
+}
+body.event-answers-page .event-answers details.event-op-card[open] > summary,
+body.event-answers-page .event-answers details.event-op-card[open] > summary .event-answer__q,
+body.event-answers-page .event-tabs input:checked ~ .event-tablist .event-tab-label,
+body.event-answers-page a.event-year-nav__item { color: var(--answers-accent-text); }
+body.event-answers-page #tab-overview:checked ~ .event-tablist label[for="tab-overview"],
+body.event-answers-page #tab-overview:checked ~ .event-tablist label[for="tab-overview"] small,
+body.event-answers-page #tab-overview:checked ~ .event-tablist label[for="tab-overview"] strong,
+body.event-answers-page #tab-tickets:checked ~ .event-tablist label[for="tab-tickets"],
+body.event-answers-page #tab-tickets:checked ~ .event-tablist label[for="tab-tickets"] small,
+body.event-answers-page #tab-tickets:checked ~ .event-tablist label[for="tab-tickets"] strong,
+body.event-answers-page #tab-travel:checked ~ .event-tablist label[for="tab-travel"],
+body.event-answers-page #tab-travel:checked ~ .event-tablist label[for="tab-travel"] small,
+body.event-answers-page #tab-travel:checked ~ .event-tablist label[for="tab-travel"] strong,
+body.event-answers-page #tab-facts:checked ~ .event-tablist label[for="tab-facts"],
+body.event-answers-page #tab-facts:checked ~ .event-tablist label[for="tab-facts"] small,
+body.event-answers-page #tab-facts:checked ~ .event-tablist label[for="tab-facts"] strong,
+body.event-answers-page #tab-history:checked ~ .event-tablist label[for="tab-history"],
+body.event-answers-page #tab-history:checked ~ .event-tablist label[for="tab-history"] small,
+body.event-answers-page #tab-history:checked ~ .event-tablist label[for="tab-history"] strong { color: var(--answers-accent-text); }
+body.event-answers-page .event-tablist .event-tab-label { color: var(--os-ink); }
+body.event-answers-page .event-year-nav__item.is-current {
+  background: var(--os-ink);
+  border-color: var(--os-ink);
+  color: var(--os-surface);
+}
+
+/* Bred skärm: heron blir en låg rad, så att svarsytan får höjden. */
+@media (min-width: 961px) {
+  body.event-answers-page .event-hero-banner { align-items: stretch; }
+  body.event-answers-page .event-hero-banner__content { flex: 1 1 0; min-width: 0; }
+  body.event-answers-page .hero-cards { width: 100%; box-sizing: border-box; }
+  body.event-answers-page .event-hero-banner__img { flex: 0 0 230px; width: 230px; height: 132px; object-fit: cover; }
+  body.event-answers-page .hero-cards {
+    grid-template-areas: "title when where topic";
+    grid-template-columns: 1.5fr 1.2fr 1.2fr 0.7fr;
+    grid-template-rows: auto;
+    gap: 6px;
+    padding: 6px;
+  }
+  body.event-answers-page .hero-cards .hero-card { min-height: 0; min-width: 0; padding: 8px 10px; overflow: hidden; }
+  body.event-answers-page .hero-cards .hero-card * { font-size: 13px; line-height: 1.25; }
+  body.event-answers-page .hero-cards h1 { font-size: 18px; }
+  body.event-answers-page .hero-cards .hero-card--topic { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 4px; }
+  body.event-answers-page .hero-cards .hero-card--topic img { width: 64px; height: 48px; object-fit: cover; }
+  body.event-answers-page .hero-cards .event-when__date,
+  body.event-answers-page .hero-cards .event-where__name { font-size: 15px; font-weight: 800; }
+}
+
+/* Telefon: lägre hero så att svaren börjar på första skärmen, och rader som
+   går att träffa med tummen. */
+@media (max-width: 960px) {
+  body.event-answers-page .event-hero-banner__img { height: 96px; object-fit: cover; }
+  body.event-answers-page .hero-cards { gap: 6px; padding: 6px; }
+  body.event-answers-page .hero-cards .hero-card { min-height: 0; padding: 8px 10px; }
+  body.event-answers-page .hero-cards .event-edition__more { display: none; }
+  body.event-answers-page .hero-cards .event-when__date,
+  body.event-answers-page .hero-cards .event-where__name { font-size: 16px; line-height: 1.2; }
+  body.event-answers-page .event-tab-panel .event-answers details.event-op-card > summary,
+  body.event-answers-page .event-tab-panel .event-answers__kpi > summary,
+  body.event-answers-page div.event-answers__kpi { min-height: 44px; align-content: center; }
+}
+
+/* Biljettknappen per dag i årssidans dagsschema: mindre än kortens knappar. */
+body.event-answers-page a.event-answer__buy--row { min-height: 28px; padding: 0 10px 0 8px; font-size: 12px; }
+body.event-answers-page a.event-answer__buy--row .os-icon { width: 14px; height: 14px; }
+@media (max-width: 960px) {
+  body.event-answers-page a.event-answer__buy--row { min-height: 44px; }
+}
+
+/* Hotellsökningen (Anders 2026-11-27): ett flöde. Välj område, skälet för det
+   valda står intill, sedan datum och knappen på samma rad; knappen säger
+   vilket område den söker i. Utan :has() visas alla skäl och knappen utan ort. */
+body.event-answers-page .event-answers__stay .event-op-card__body { display: grid; gap: 10px; }
+body.event-answers-page .event-answers__stay-where { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; min-width: 0; }
+body.event-answers-page .event-answers__stay-form { display: grid; gap: 8px; min-width: 0; }
+body.event-answers-page .event-answers__stay .event-stay-block__prefilter,
+body.event-answers-page .event-answers__stay .stay-area-label { margin: 0; }
+body.event-answers-page .event-answers__stay .stay-area-label { flex: 0 0 100%; }
+body.event-answers-page .event-answers__stay .stay-area-pills { margin: 0; }
+body.event-answers-page .event-answers__stay .event-stay-block__prefilter { font-size: 12px; color: var(--os-muted); }
+body.event-answers-page .event-answers__cta-area { display: none; }
+@supports selector(:has(*)) {
+  body.event-answers-page .event-answers__stay:has(#booking-0-area-0:checked) .event-answers__cta-area--0 { display: inline; }
+  body.event-answers-page .event-answers__stay:has(#booking-0-area-1:checked) .event-answers__cta-area--1 { display: inline; }
+  body.event-answers-page .event-answers__stay:has(#booking-0-area-2:checked) .event-answers__cta-area--2 { display: inline; }
+  body.event-answers-page .event-answers__stay:has(#booking-0-area-3:checked) .event-answers__cta-area--3 { display: inline; }
+  body.event-answers-page .event-answers__stay:has(#booking-0-area-4:checked) .event-answers__cta-area--4 { display: inline; }
+  body.event-answers-page .event-answers__stay:has(#booking-0-area-5:checked) .event-answers__cta-area--5 { display: inline; }
+  body.event-answers-page .event-answers__stay:has(#booking-0-area-6:checked) .event-answers__cta-area--6 { display: inline; }
+  body.event-answers-page .event-answers__stay:has(#booking-0-area-7:checked) .event-answers__cta-area--7 { display: inline; }
+}
+/* Hotellsökningen är flikens vänstra halva (två kolumner), inte en fullbred
+   rad. Frågor ligger under den och i högra halvan. */
+body.event-answers-page .event-answers__half { display: grid; gap: 5px; align-content: start; min-width: 0; }
+body.event-answers-page .event-answers__half .event-answers__stay { grid-column: auto; }
+body.event-answers-page .event-answers__stay .event-stay-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+body.event-answers-page .event-answers__stay .event-stay-field input { min-width: 0; width: 100%; }
+body.event-answers-page .event-answers__stay .event-stay-cta { width: 100%; margin: 0; }
+@media (min-width: 961px) {
+  body.event-answers-page .event-answers__cols.event-answers__cols--stay,
+  body.event-answers-page .event-answers__cols.event-answers__cols--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* I blocket: områdena till vänster, datum och knapp till höger, så att
+     knappen syns utan att rutan rullas. */
+  body.event-answers-page .event-answers__half .event-answers__stay .event-op-card__body { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 8px 14px; align-items: start; }
+  body.event-answers-page .event-answers__stay .event-stay-block__prefilter { grid-column: 1 / -1; }
+  body.event-answers-page .event-answers__stay .event-stay-field input { font-size: 13px; padding: 7px 8px; }
+  body.event-answers-page .event-answers__half .event-answers__stay .stay-area-pill { display: block; min-height: 0; padding: 6px 10px; }
+  body.event-answers-page .event-answers__half .event-answers__stay .stay-area-pill > span { margin-right: 6px; }
+  body.event-answers-page .event-answers__stay-form { overflow: visible; }
+}
+
+/* Anders 2026-11-27: ingen info får plockas bort. Varje områdesval bär sitt
+   skäl i samma ruta, så alla fem syns och hänger ihop med valet. */
+body.event-answers-page .event-answers__stay .stay-area-pills { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; flex: 1 1 100%; }
+body.event-answers-page .event-answers__stay .stay-area-pill { display: grid; gap: 2px; align-content: start; justify-items: start; text-align: left; white-space: normal; height: auto; min-height: 44px; padding: 7px 12px; border-radius: 12px; }
+body.event-answers-page .event-answers__stay .event-answers__area-why { font-size: 12px; line-height: 1.3; font-weight: 400; color: inherit; opacity: 0.8; }
+
+/* Drop down-symbol (Anders 2026-11-27): en vinkel längst till höger på allt
+   som går att fälla ut — frågor, nyckeltal, diagram, tabeller. Den pekar
+   nedåt när kortet är stängt och uppåt när det är öppet. */
+body.event-answers-page .event-answers details > summary { position: relative; padding-right: 30px; }
+body.event-answers-page .event-answers details > summary::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -6px;
+  border-right: 2px solid var(--answers-accent-text, var(--os-ink));
+  border-bottom: 2px solid var(--answers-accent-text, var(--os-ink));
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+  opacity: 0.75;
+}
+body.event-answers-page .event-answers details[open] > summary::after { transform: rotate(-135deg); margin-top: -2px; }
+/* Nyckeltalen: vinkeln står på värderaden, så att etiketten behåller hela bredden. */
+body.event-answers-page .event-answers details.event-answers__kpi > summary { padding-right: 10px; }
+body.event-answers-page .event-answers details.event-answers__kpi > summary::after { top: auto; bottom: 13px; right: 10px; margin-top: 0; }
+body.event-answers-page .event-answers details.event-answers__kpi[open] > summary::after { bottom: 9px; }
+
+/* Order 2026-11-27: kompakt one-slider med tydlig överblick. */
+
+/* Nyckeltalen läses direkt: stort värde, kort etikett, ingen utfällning. */
+body.event-answers-page .event-answers div.event-answers__kpi { padding: 8px 12px; gap: 2px; }
+body.event-answers-page .event-answers div.event-answers__kpi span { white-space: normal; overflow: visible; }
+body.event-answers-page .event-answers div.event-answers__kpi strong { font-size: 22px; line-height: 1.15; white-space: normal; overflow: visible; }
+body.event-answers-page .event-answers div.event-answers__kpi small { color: var(--os-muted); font-size: 11px; line-height: 1.3; }
+@media (max-width: 960px) {
+  body.event-answers-page .event-answers div.event-answers__kpi strong { font-size: 18px; }
+}
+
+/* Diagrammet och avsnitten: sida vid sida när de får plats, annars staplade. */
+body.event-answers-page .event-answers__split { display: grid; gap: 8px; align-items: start; min-width: 0; }
+body.event-answers-page .event-answers__groups { display: grid; gap: 6px; min-width: 0; }
+@media (min-width: 961px) {
+  body.event-answers-page .event-answers__split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+}
+body.event-answers-page .event-answers details.event-answers__group > summary { display: flex; align-items: baseline; gap: 10px; min-height: 44px; padding-top: 10px; padding-bottom: 10px; }
+body.event-answers-page .event-answers details.event-answers__group > summary .event-answer__q { font-size: 15px; white-space: normal; }
+body.event-answers-page .event-answers__group-count { color: var(--os-muted); font-size: 12px; font-weight: 600; }
+body.event-answers-page .event-answers__group > .event-op-card__body { display: grid; gap: 12px; }
+body.event-answers-page .event-answers__item { display: grid; gap: 4px; min-width: 0; }
+body.event-answers-page .event-answers__item h4.event-answer__q { margin: 0; font-size: 14px; color: var(--os-ink); }
+body.event-answers-page .event-answers__item p { margin: 0; font-size: 14px; line-height: 1.45; }
+body.event-answers-page .event-answers__item-body { display: grid; gap: 6px; }
+
+/* Liggande staplar: orden bryts inte, beloppet står vid stapeln. */
+body.event-answers-page .event-answers .event-chart-rank-row .event-chart__country span { white-space: nowrap; overflow-wrap: normal; }
+body.event-answers-page .event-answers .event-chart-rank-row .event-chart__country,
+body.event-answers-page .event-answers .event-chart-rank-row .event-chart__rank-value,
+body.event-answers-page .event-answers .event-chart-rank-row .event-chart__rank-number { font-size: 13px; }
+.rank-w-1 { width: 1%; } .rank-w-2 { width: 2%; } .rank-w-3 { width: 3%; } .rank-w-4 { width: 4%; }
+
+/* Sidhuvudet: rubriken får hela raden, datum och spelplats direkt under. */
+@media (min-width: 961px) {
+  body.event-answers-page .hero-cards {
+    grid-template-areas: "title title topic" "when where topic";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 0.45fr);
+    grid-template-rows: auto auto;
+  }
+  body.event-answers-page .event-hero-banner__img { height: auto; min-height: 132px; align-self: stretch; }
+  body.event-answers-page .hero-cards .hero-card--title h1 { font-size: 30px; line-height: 1.1; }
+  body.event-answers-page .hero-cards .hero-card--title .event-edition__more { font-size: 14px; }
+}
+@media (min-width: 961px) {
+  /* Datum och spelplats: låga rutor, med Save event och kartan till höger. */
+  body.event-answers-page .hero-cards .hero-card--when,
+  body.event-answers-page .hero-cards .hero-card--where { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; align-content: center; gap: 1px 12px; }
+  body.event-answers-page .hero-cards .hero-card--when > h2,
+  body.event-answers-page .hero-cards .hero-card--where > h2 { grid-column: 1 / -1; margin: 0; }
+  body.event-answers-page .hero-cards .hero-card--when > p,
+  body.event-answers-page .hero-cards .hero-card--where > p { grid-column: 1; margin: 0; }
+  body.event-answers-page .hero-cards .event-when__save { grid-column: 2; grid-row: 2; margin: 0; }
+  body.event-answers-page .hero-cards .event-where__map { grid-column: 2; grid-row: 2 / span 2; margin: 0; align-self: center; }
+  body.event-answers-page .hero-cards .hero-card--title { padding-top: 6px; padding-bottom: 6px; }
+  body.event-answers-page .hero-cards .hero-card--title h1 { font-size: 28px; }
+  body.event-answers-page .event-hero-banner__img { min-height: 0; }
+  /* Nyckeltalen lika höga. */
+  body.event-answers-page .event-tab-panel .event-answers__kpis { align-items: stretch; }
+}
+body.event-answers-page .event-answers details.event-answers__group > summary { padding-right: 40px; }
+@media (min-width: 961px) {
+  body.event-answers-page .hero-cards .hero-card--when { grid-template-columns: minmax(0, 1fr); }
+  body.event-answers-page .hero-cards .hero-card--when .event-when__date { white-space: nowrap; }
+  body.event-answers-page .hero-cards .event-when__save { grid-column: 1; grid-row: auto; justify-self: start; }
+  body.event-answers-page .event-answers details.event-answers__group > summary { min-height: 38px; padding-top: 8px; padding-bottom: 8px; }
+  body.event-answers-page .event-answers__groups { gap: 5px; }
+}
+/* Anders 2026-11-27: krymp sidhuvudet så att Champions ryms igen. Rubriken och
+   underraden på samma rad, lägre rutor, och nyckeltalets förklaring på
+   värderaden. */
+@media (min-width: 961px) {
+  body.event-answers-page .hero-cards { gap: 5px; padding: 5px; }
+  body.event-answers-page .hero-cards .hero-card { padding: 5px 10px; }
+  body.event-answers-page .hero-cards .hero-card--title .event-edition { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+  body.event-answers-page .hero-cards .hero-card--title h1 { font-size: 26px; margin: 0; }
+  body.event-answers-page .hero-cards .hero-card--title .event-edition__more { margin: 0; }
+  body.event-answers-page .hero-cards .hero-card--when,
+  body.event-answers-page .hero-cards .hero-card--where { row-gap: 0; }
+  body.event-answers-page .event-answers div.event-answers__kpi { display: flex; flex-wrap: wrap; align-items: baseline; align-content: start; gap: 0 8px; padding: 6px 12px; }
+  body.event-answers-page .event-answers div.event-answers__kpi span { flex: 0 0 100%; }
+  body.event-answers-page .event-answers div.event-answers__kpi strong { font-size: 20px; }
+}
+@media (min-width: 961px) {
+  /* Underraden får inte löpa in under biljettknappen. */
+  body.event-answers-page .hero-cards .hero-card--title .event-edition { padding-right: 150px; }
+}
+@media (min-width: 1200px) {
+  /* Bred skärm: Save event på datumraden, så att sidhuvudet blir en rad lägre. */
+  body.event-answers-page .hero-cards { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.3fr) minmax(0, 0.45fr); }
+  body.event-answers-page .hero-cards .hero-card--when { grid-template-columns: minmax(0, 1fr) auto; }
+  body.event-answers-page .hero-cards .event-when__save { grid-column: 2; grid-row: 2; }
+}
+
+/* Order 2026-11-27 (2): Overview är förebild för alla fem flikar. */
+body.event-answers-page .event-answers__side { display: grid; gap: 6px; align-content: start; min-width: 0; }
+
+/* Raden som syns direkt: närmaste station och kartan. */
+body.event-answers-page .event-answers__leadline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0; padding: 8px 12px; border: 1px solid var(--os-line); border-radius: 10px; background: var(--os-soft); font-size: 15px; }
+body.event-answers-page .event-answers__leadline .event-where__map,
+body.event-answers-page #card-location .event-where__map { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; font-size: 13px; font-weight: 700; }
+
+/* Flikens synliga guide. */
+body.event-answers-page .event-answers__lead { display: grid; gap: 4px; padding: 8px 12px; border: 1px solid var(--os-line); border-radius: 10px; background: var(--os-soft); min-width: 0; }
+body.event-answers-page .event-answers__lead h3.event-answer__q { margin: 0; font-size: 14px; color: var(--os-ink); }
+body.event-answers-page .event-answers__lead p { margin: 0; font-size: 13px; line-height: 1.4; }
+body.event-answers-page .event-answers__lead-body { display: grid; gap: 4px; }
+body.event-answers-page .event-answers__lead-list { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.4; }
+@media (min-width: 961px) {
+  body.event-answers-page .event-answers__lead-list { columns: 2; column-gap: 28px; }
+  body.event-answers-page .event-answers__lead-list li { break-inside: avoid; }
+}
+
+/* Brett avsnitt direkt under nyckeltalen (Winners by year). */
+body.event-answers-page .event-answers__group--wide .event-answer__table { width: 100%; }
+
+/* Årsbrickorna är länkar till egna sidor, inte filter. */
+body.event-answers-page .event-year-nav__label { align-self: center; margin-right: 4px; color: var(--os-muted); font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+body.event-answers-page .event-answers__headrow .event-year-nav { margin: 0; }
+
+/* En primär biljettknapp: där heron visar sin knapp döljs flikens kopia. */
+@media (min-width: 621px) {
+  body.event-answers-page .event-answers__ctas--mobile { display: none; }
+}
+
+body.event-answers-page .event-answers__mobile-hero-ctas { display: none; }
+@media (max-width: 620px) {
+  body.event-answers-page .hero-card--title:has(.event-answers__mobile-hero-ctas) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  body.event-answers-page .event-answers__mobile-hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  body.event-answers-page .event-answers__mobile-hero-ctas .event-answers__cta { min-height: 44px; }
+  body.event-answers-page .event-tabs:not(.event-tabs--single) #panel-overview .event-answers__ctas { display: none; }
+}
+
+/* Hotellsökningen som avsnitt i avsnittskolumnen. */
+body.event-answers-page .event-answers details.event-answers__stay.event-answers__group > summary { align-items: center; }
+@media (min-width: 961px) {
+  body.event-answers-page .event-answers__groups .event-answers__stay .event-op-card__body { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 8px 14px; align-items: start; }
+  body.event-answers-page .event-answers__groups .event-answers__stay .stay-area-pill { display: block; min-height: 0; padding: 6px 10px; }
+  body.event-answers-page .event-answers__groups .event-answers__stay .stay-area-pill > span { margin-right: 6px; }
+}
+/* Flik med synlig guide: guide, diagram och avsnitt i tre spalter på bred skärm. */
+@media (min-width: 961px) {
+  body.event-answers-page .event-answers__split--3 > .event-answers__lead { grid-column: 1 / -1; }
+}
+@media (min-width: 1200px) {
+  body.event-answers-page .event-answers__split.event-answers__split--3 { grid-template-columns: minmax(0, 4fr) minmax(0, 3.3fr) minmax(0, 4.7fr); }
+  body.event-answers-page .event-answers__split--3 > .event-answers__lead { grid-column: auto; }
+  body.event-answers-page .event-answers__split--3 .event-answers__lead-list { columns: 1; }
+}
+@media (min-width: 961px) {
+  /* Tätare rader i diagrammen, så att sju staplar ryms bredvid avsnitten. */
+  body.event-answers-page .event-answers__side .event-chart-rank-list { row-gap: 3px; }
+  body.event-answers-page .event-answers__headrow .event-year-nav { flex-wrap: wrap; justify-content: flex-end; }
+}
+
+/* Flikarna med tangentbord: sajtens flikväljare är display:none och går inte
+   att nå med Tab. Här är de osynliga men fokuserbara (piltangenter byter
+   flik), och den aktiva etiketten får fokusring. */
+body.event-answers-page .event-tabs { position: relative; }
+body.event-answers-page .event-tabs > input[name="event-tab"] { display: block; position: absolute; top: 0; left: 0; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+body.event-answers-page .event-tabs:has(> #tab-overview:focus-visible) label[for="tab-overview"],
+body.event-answers-page .event-tabs:has(> #tab-tickets:focus-visible) label[for="tab-tickets"],
+body.event-answers-page .event-tabs:has(> #tab-travel:focus-visible) label[for="tab-travel"],
+body.event-answers-page .event-tabs:has(> #tab-facts:focus-visible) label[for="tab-facts"],
+body.event-answers-page .event-tabs:has(> #tab-history:focus-visible) label[for="tab-history"] { outline: 2px solid var(--os-ink); outline-offset: 2px; }
+body.event-answers-page .event-answers__groups { grid-template-columns: minmax(0, 1fr); }
+body.event-answers-page .event-answers__groups > .event-answers__stay { grid-column: auto; }
+
+/* Första besöket: cookiepanelen ligger fast över svarsytans nederkant. Medan
+   den visas får svarsytan luft nedtill, så att sista raden går att rulla fram
+   ovanför panelen. */
+body.event-answers-page:has(#os-cc-root .os-cc-card) .event-tab-panel { padding-bottom: 130px; scroll-padding-bottom: 130px; }
+
+/* Order 2026-11-27 (3): partnerknapparna syns direkt på Tickets och Visit. */
+body.event-answers-page .event-answers__partner-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0; min-width: 0; }
+body.event-answers-page .event-answers__partner-row-label { flex: 0 0 auto; margin-right: 4px; color: var(--os-muted); font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+/* Sekundära knappar: ram i stället för fylld, så att Resale tickets förblir den primära. */
+body.event-answers-page .event-answers .event-answers__chip,
+body.event-answers-page .event-answers .event-answers__open { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 12px; border: 1.5px solid var(--os-ink); border-radius: 999px; background: var(--os-surface); color: var(--os-ink); font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+body.event-answers-page .event-answers .event-answers__chip .os-icon,
+body.event-answers-page .event-answers .event-answers__open .os-icon { width: 15px; height: 15px; }
+body.event-answers-page .event-answers .event-answers__chip:hover,
+body.event-answers-page .event-answers .event-answers__chip:focus-visible,
+body.event-answers-page .event-answers .event-answers__open:hover,
+body.event-answers-page .event-answers .event-answers__open:focus-visible { background: var(--os-ink); color: var(--os-surface); }
+@media (max-width: 960px) {
+  body.event-answers-page .event-answers .event-answers__chip,
+  body.event-answers-page .event-answers .event-answers__open { min-height: 44px; }
+  body.event-answers-page .event-answers__partner-row-label { flex: 0 0 100%; }
+}
+@media (min-width: 961px) {
+  /* Bred skärm: raden ligger direkt under nyckeltalen, över guide, diagram och avsnitt. */
+  body.event-answers-page .event-answers__split > .event-answers__partner-row { grid-column: 1 / -1; order: -1; }
+}
+@media (min-width: 1200px) {
+  body.event-answers-page .event-answers__split.event-answers__split--3 { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr); }
+}
+@media (min-width: 1200px) {
+  /* Sex speldagsknappar på en rad. */
+  body.event-answers-page .event-answers__partner-row { gap: 6px; }
+  body.event-answers-page .event-answers .event-answers__partner-row .event-answers__chip { min-height: 30px; padding: 3px 9px; gap: 5px; font-size: 12.5px; }
+  body.event-answers-page .event-answers .event-answers__partner-row .event-answers__chip .os-icon { width: 13px; height: 13px; }
+}
+/* Knapparna tar sin egen bredd, så att raden bryts naturligt i mobil. */
+body.event-answers-page .event-answers .event-answers__partner-row .event-answers__chip,
+body.event-answers-page .event-answers .event-answers__leadline .event-answers__open { flex: 0 0 auto; width: auto; margin: 0; }
+@media (max-width: 960px) {
+  /* Mobil: två speldagsknappar per rad. */
+  body.event-answers-page .event-answers .event-answers__partner-row .event-answers__chip { padding: 4px 10px; font-size: 12.5px; }
+  body.event-answers-page .event-answers .event-answers__partner-row .event-answers__chip .os-icon { display: none; }
+}
+
+/* Partnernamn och provisionsupplysning nära knapparna. */
+body.event-answers-page .event-answers__partner-note { color: var(--os-muted); font-size: 12px; line-height: 1.3; }
+@media (max-width: 960px) {
+  body.event-answers-page .event-answers__partner-note { flex: 0 0 100%; }
+  body.event-answers-page .event-answers__ctas small { flex: 0 0 100%; }
+}
+
+/* Anders 2026-11-27: Stay in London öppet i högra kolumnen på bred skärm,
+   diagrammet och reseavsnitten till vänster. */
+body.event-answers-page .event-answers__staycol { min-width: 0; }
+body.event-answers-page .event-answers__staycol > .event-answers__stay { grid-column: auto; }
+@media (min-width: 961px) {
+  body.event-answers-page .event-answers__split.event-answers__split--stay { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "side stay" "groups stay"; grid-template-rows: auto 1fr; }
+  body.event-answers-page .event-answers__split--stay > .event-answers__side { grid-area: side; }
+  body.event-answers-page .event-answers__split--stay > .event-answers__staycol { grid-area: stay; }
+  body.event-answers-page .event-answers__split--stay > .event-answers__groups { grid-area: groups; align-content: start; }
+  /* I blocket: områdena till vänster; datum, knapp och upplysning till höger. */
+  body.event-answers-page .event-answers__staycol .event-answers__stay .event-op-card__body { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: auto 1fr; gap: 8px 14px; align-items: start; }
+  body.event-answers-page .event-answers__staycol .event-answers__stay .event-answers__stay-where { grid-column: 1; grid-row: 1 / span 2; }
+  body.event-answers-page .event-answers__staycol .event-answers__stay .event-answers__stay-form { grid-column: 2; grid-row: 1; }
+  body.event-answers-page .event-answers__staycol .event-answers__stay .event-stay-block__prefilter { grid-column: 2; grid-row: 2; }
+  body.event-answers-page .event-answers__staycol .event-answers__stay .stay-area-pill { display: block; min-height: 0; padding: 5px 10px; }
+  body.event-answers-page .event-answers__staycol .event-answers__stay .stay-area-pill > span { margin-right: 6px; }
+  body.event-answers-page .event-answers__staycol .event-answers__stay > summary { min-height: 34px; padding-top: 6px; padding-bottom: 6px; }
+}
+@media (min-width: 961px) {
+  /* Hela formuläret ska rymmas i svarsytan i 1280 × 800. */
+  body.event-answers-page .event-answers__staycol .event-answers__stay .event-op-card__body { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 6px 14px; }
+  body.event-answers-page .event-answers__staycol .event-answers__stay .stay-area-pills { gap: 4px; }
+  body.event-answers-page .event-answers__staycol .event-answers__stay .stay-area-pill { padding: 3px 10px; }
+  body.event-answers-page .event-answers__staycol .event-answers__stay .event-answers__stay-where { gap: 4px 14px; }
+}
+@media (min-width: 961px) {
+  body.event-answers-page .event-answers__staycol .event-answers__stay .event-op-card__body { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: auto auto; }
+  body.event-answers-page .event-answers__staycol .event-answers__stay .event-answers__stay-where { grid-row: 1; }
+  body.event-answers-page .event-answers__staycol .event-answers__stay .event-stay-block__prefilter { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* ── Luft (order 2026-11-27) ────────────────────────────────────────────────
+   Två mått för hela sidan: avståndet mellan rutor av samma slag, och avståndet
+   mellan innehållsblock. Blockavståndet är sajtens --content-gap (12 px). */
+body.event-answers-page {
+  --answers-gap-card: 8px;
+  --answers-gap-block: var(--content-gap, 12px);
+}
+/* Mellan nyckeltalsrutorna och mellan de utfällbara rutorna. */
+body.event-answers-page .event-tab-panel .event-answers__kpis { gap: var(--answers-gap-card); }
+body.event-answers-page .event-answers__groups,
+body.event-answers-page .event-answers__cols,
+body.event-answers-page .event-answers__col,
+body.event-answers-page .event-answers__half { gap: var(--answers-gap-card); }
+/* Mellan nyckeltalsraden och nästa block, och mellan diagrammet och kolumnen bredvid. */
+body.event-answers-page .event-tab-panel .event-op-row.event-answers { gap: var(--answers-gap-block); }
+body.event-answers-page .event-answers__split { gap: var(--answers-gap-block); }
+body.event-answers-page .event-answers__side { gap: var(--answers-gap-block); }
+body.event-answers-page .event-answers__headrow { margin-bottom: var(--answers-gap-block); }
+body.event-answers-page .event-answers__disclosure { margin-top: var(--answers-gap-block); }
+
+/* Tickets: rubriken på egen rad över speldagsknapparna, upplysningen under. */
+body.event-answers-page .event-answers__partner-row { gap: var(--answers-gap-card); }
+body.event-answers-page .event-answers__partner-row-label { flex: 0 0 100%; margin: 0; }
+body.event-answers-page .event-answers__partner-note { flex: 0 0 100%; order: 9; }
+
+/* Öppet avsnitt: luft mellan rubrik, fråga och svarstext, och en tunn linje
+   mellan svaren. */
+body.event-answers-page .event-answers__group > .event-op-card__body { gap: 16px; padding-top: 6px; padding-bottom: 14px; }
+body.event-answers-page .event-answers__item { gap: 6px; }
+body.event-answers-page .event-answers__item + .event-answers__item { padding-top: 14px; border-top: 1px solid var(--os-line); }
+body.event-answers-page .event-answers__item-body { gap: 10px; }
+body.event-answers-page .event-answers__item p { line-height: 1.5; }
+body.event-answers-page .event-answers__lead { gap: 6px; padding: 10px 14px; }
+body.event-answers-page .event-answers__lead-body { gap: 6px; }
+body.event-answers-page .event-answers__lead-list li + li { margin-top: 2px; }
+
+/* Flaggan framför en mästare: landets befintliga ikon, i textens höjd. */
+body.event-answers-page .event-answer__flag { display: inline-block; width: 16px; height: 11px; margin-right: 6px; vertical-align: baseline; border-radius: 2px; box-shadow: 0 0 0 1px var(--os-line); object-fit: cover; }
+
+/* ── Consultants ommätning 2026-11-27 (kväll): tre saker för läsaren ───────── */
+
+/* 3. Ingen text under 12 px. */
+body.event-answers-page .hero-cards .event-card__label,
+body.event-answers-page .hero-cards .topic-parent-card__name,
+body.event-answers-page .event-tab-label small,
+body.event-answers-page .event-answers__kpi span,
+body.event-answers-page .event-answers div.event-answers__kpi small,
+body.event-answers-page .event-answers .event-chart-rank-row .event-chart__country,
+body.event-answers-page .event-answers .event-chart-rank-row .event-chart__country span,
+body.event-answers-page .event-answers .event-chart-rank-row .event-chart__rank-value,
+body.event-answers-page .event-answers .event-chart-rank-row .event-chart__rank-number,
+body.event-answers-page .event-answers .event-chart__rank-label,
+body.event-answers-page .event-answers__disclosure,
+body.event-answers-page .event-answers__partner-row-label,
+body.event-answers-page .event-answers__ctas small,
+body.event-answers-page .event-year-nav__label,
+body.event-answers-page .event-answers__stay .stay-field-label,
+body.event-answers-page .event-answers__stay .event-stay-field label,
+body.event-answers-page .event-answers__stay .event-answers__area-why,
+body.event-answers-page .os-footer .ai-disclosure,
+body.event-answers-page .os-footer small { font-size: 12px; }
+body.event-answers-page .event-answers__kpi span { letter-spacing: 0.02em; }
+
+/* Tryckytor i mobil: flikens partnerknappar. */
+@media (max-width: 960px) {
+  body.event-answers-page .event-answers__headrow .event-answers__cta { min-height: 44px; }
+}
+
+/* 1. Mobil: svarsytan inom första skärmen. Lågt sidhuvud och flikarna på en rad;
+   de två partnerknapparna ligger kvar under rubriken. */
+@media (max-width: 620px) {
+  body.event-answers-page .event-hero-banner__img { height: 64px; }
+  body.event-answers-page .hero-cards { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "when" "where" "topic"; gap: 5px; padding: 5px; }
+  body.event-answers-page .hero-cards .hero-card { padding: 6px 10px; min-height: 0; }
+  body.event-answers-page .hero-cards .hero-card--title { gap: 6px; }
+  body.event-answers-page .hero-cards .hero-card--title h1 { font-size: 22px; line-height: 1.1; margin: 0; }
+  body.event-answers-page .event-answers__mobile-hero-ctas { flex-wrap: nowrap; gap: 6px; margin-top: 0; width: 100%; }
+  body.event-answers-page .event-answers__mobile-hero-ctas .event-answers__cta { flex: 1 1 0; justify-content: center; min-width: 0; padding: 0 8px; font-size: 13px; white-space: nowrap; }
+  body.event-answers-page .hero-cards .hero-card--when,
+  body.event-answers-page .hero-cards .hero-card--where { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 10px; }
+  body.event-answers-page .hero-cards .hero-card--when > h2,
+  body.event-answers-page .hero-cards .hero-card--where > h2 { grid-column: 1 / -1; margin: 0; }
+  body.event-answers-page .hero-cards .hero-card--when > p,
+  body.event-answers-page .hero-cards .hero-card--where > p { grid-column: 1; margin: 0; }
+  body.event-answers-page .hero-cards .event-when__save { grid-column: 2; grid-row: 2; margin: 0; min-height: 44px; display: inline-flex; align-items: center; }
+  body.event-answers-page .hero-cards .event-where__map { grid-column: 2; grid-row: 2 / span 2; margin: 0; min-height: 44px; display: inline-flex; align-items: center; }
+  body.event-answers-page .hero-cards .hero-card--topic { display: flex; flex-direction: row; align-items: center; gap: 8px; min-height: 44px; }
+  body.event-answers-page .hero-cards .hero-card--topic img { display: none; }
+  body.event-answers-page .hero-cards .hero-card--topic > * { margin: 0; }
+  /* Flikarna: fem på en rad, namnet under ikonen. Underraden ryms inte i 12 px och visas inte här. */
+  body.event-answers-page .event-tablist { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 4px; }
+  body.event-answers-page .event-tab-label { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 48px; padding: 4px 2px; }
+  body.event-answers-page .event-tab-label__text { display: grid; justify-items: center; min-width: 0; }
+  body.event-answers-page .event-tab-label strong { font-size: 12px; line-height: 1.2; white-space: nowrap; }
+  body.event-answers-page .event-tab-label small { display: none; }
+}
+
+/* 2. Bred skärm: när en grupp är öppen i den visade fliken krymper sidhuvudet
+   till en rad (rubriken och biljettknappen), så att läsytan får höjden. Gruppen
+   skjuter innehållet nedåt som förut; 4_event-answers.js rullar den till ytans topp. */
+@media (min-width: 961px) {
+  body.event-answers-page:is(:has(#tab-overview:checked):has(#panel-overview .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-tickets:checked):has(#panel-tickets .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-travel:checked):has(#panel-travel .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-facts:checked):has(#panel-facts .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-history:checked):has(#panel-history .event-answers__group[open]:not(.event-answers__stay))) .event-hero-banner__img,
+  body.event-answers-page:is(:has(#tab-overview:checked):has(#panel-overview .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-tickets:checked):has(#panel-tickets .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-travel:checked):has(#panel-travel .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-facts:checked):has(#panel-facts .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-history:checked):has(#panel-history .event-answers__group[open]:not(.event-answers__stay))) .hero-cards .hero-card--when,
+  body.event-answers-page:is(:has(#tab-overview:checked):has(#panel-overview .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-tickets:checked):has(#panel-tickets .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-travel:checked):has(#panel-travel .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-facts:checked):has(#panel-facts .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-history:checked):has(#panel-history .event-answers__group[open]:not(.event-answers__stay))) .hero-cards .hero-card--where,
+  body.event-answers-page:is(:has(#tab-overview:checked):has(#panel-overview .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-tickets:checked):has(#panel-tickets .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-travel:checked):has(#panel-travel .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-facts:checked):has(#panel-facts .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-history:checked):has(#panel-history .event-answers__group[open]:not(.event-answers__stay))) .hero-cards .hero-card--topic { display: none; }
+  body.event-answers-page:is(:has(#tab-overview:checked):has(#panel-overview .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-tickets:checked):has(#panel-tickets .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-travel:checked):has(#panel-travel .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-facts:checked):has(#panel-facts .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-history:checked):has(#panel-history .event-answers__group[open]:not(.event-answers__stay))) .hero-cards { grid-template-areas: "title"; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+  body.event-answers-page:is(:has(#tab-overview:checked):has(#panel-overview .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-tickets:checked):has(#panel-tickets .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-travel:checked):has(#panel-travel .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-facts:checked):has(#panel-facts .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-history:checked):has(#panel-history .event-answers__group[open]:not(.event-answers__stay))) .event-tab-label small { display: none; }
+  body.event-answers-page:is(:has(#tab-overview:checked):has(#panel-overview .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-tickets:checked):has(#panel-tickets .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-travel:checked):has(#panel-travel .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-facts:checked):has(#panel-facts .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-history:checked):has(#panel-history .event-answers__group[open]:not(.event-answers__stay))) .event-tab-label { min-height: 40px; }
+}
+body.event-answers-page .ai-disclosure { font-size: 12px; }
+@media (max-width: 960px) {
+  body.event-answers-page .event-tab-panel a.event-answer__buy { min-height: 44px; }
+}
+@media (max-width: 620px) {
+  /* Två partnerknappar på en rad utan att texten kapas. */
+  body.event-answers-page .event-answers__mobile-hero-ctas .event-answers__cta { flex: 0 1 auto; padding: 0 12px; }
+  body.event-answers-page .event-answers__mobile-hero-ctas .event-answers__cta .os-icon { display: none; }
+  body.event-answers-page .hero-cards .event-when__date { font-size: 14px; white-space: nowrap; }
+  /* Flikarna: ikon över namn. */
+  body.event-answers-page .event-tablist .event-tab-label { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; }
+  body.event-answers-page .event-tablist .event-tab-label__icon { margin: 0; }
+  body.event-answers-page .event-tablist .event-tab-label__text { text-align: center; }
+  body.event-answers-page .event-tablist .event-tab-label strong { font-size: 12px; letter-spacing: -0.01em; }
+}
+/* Sidfotens AI-upplysning får sin storlek (10 px) av oneslider-core.js, inte av
+   en stilmall; därför !important här, enda stället i filen. */
+body.event-answers-page .ai-disclosure { font-size: 12px !important; }
+@media (max-width: 620px) {
+  body.event-answers-page .hero-cards .event-when__date { white-space: normal; }
+}
+html body.event-answers-page .ai-disclosure.ai-disclosure.ai-disclosure { font-size: 12px !important; }
+body.event-answers-page .event-tablist .event-tab-label small { font-size: 12px; }
+
+/* Sidfoten: sajtens regel har fyra klasser och !important; den har behover fler. */
+html body.event-answers-page footer.os-footer .ai-disclosure.ai-disclosure.ai-disclosure.ai-disclosure { font-size: 12px !important; }
+@media (min-width: 961px) {
+  /* Lasläget: lagre sidhuvud och mindre luft over flikarna, sa att lasytan far hojden. */
+  body.event-answers-page:is(:has(#tab-overview:checked):has(#panel-overview .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-tickets:checked):has(#panel-tickets .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-travel:checked):has(#panel-travel .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-facts:checked):has(#panel-facts .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-history:checked):has(#panel-history .event-answers__group[open]:not(.event-answers__stay))) .event-hero-banner { padding-top: 6px; padding-bottom: 6px; margin-bottom: 8px; }
+  body.event-answers-page:is(:has(#tab-overview:checked):has(#panel-overview .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-tickets:checked):has(#panel-tickets .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-travel:checked):has(#panel-travel .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-facts:checked):has(#panel-facts .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-history:checked):has(#panel-history .event-answers__group[open]:not(.event-answers__stay))) .hero-cards { padding: 0; }
+  body.event-answers-page:is(:has(#tab-overview:checked):has(#panel-overview .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-tickets:checked):has(#panel-tickets .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-travel:checked):has(#panel-travel .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-facts:checked):has(#panel-facts .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-history:checked):has(#panel-history .event-answers__group[open]:not(.event-answers__stay))) .hero-cards .hero-card--title { padding-top: 4px; padding-bottom: 4px; }
+  body.event-answers-page:is(:has(#tab-overview:checked):has(#panel-overview .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-tickets:checked):has(#panel-tickets .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-travel:checked):has(#panel-travel .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-facts:checked):has(#panel-facts .event-answers__group[open]:not(.event-answers__stay)), :has(#tab-history:checked):has(#panel-history .event-answers__group[open]:not(.event-answers__stay))) .event-tabs { margin-top: 0; padding-top: 8px; }
+}
+
+/* ── Consultant 2026-11-27 (sent): första avsnittets rubrik inom första skärmen i
+   mobil. Under 961 px kommer avsnitten först; partnerraden, guiden, raden med
+   närmaste station, diagrammet och nyckeltalen följer efter. Samma innehåll,
+   annan ordning. Bred skärm rörs inte. */
+@media (max-width: 960px) {
+  /* Den visade fliken ar en kolumn dar varje block ar ett eget led, sa att ordningen kan sattas. */
+  body.event-answers-page .event-tabs:has(#tab-overview:checked) #panel-overview,
+  body.event-answers-page .event-tabs:has(#tab-tickets:checked) #panel-tickets,
+  body.event-answers-page .event-tabs:has(#tab-travel:checked) #panel-travel,
+  body.event-answers-page .event-tabs:has(#tab-facts:checked) #panel-facts,
+  body.event-answers-page .event-tabs:has(#tab-history:checked) #panel-history { display: flex; flex-direction: column; gap: var(--answers-gap-block); }
+  body.event-answers-page .event-tab-panel > .event-answers__headrow,
+  body.event-answers-page .event-tab-panel > .event-op-row.event-answers,
+  body.event-answers-page .event-tab-panel .event-answers > .event-answers__split { display: contents; }
+  body.event-answers-page .event-tab-panel .event-answers__heading { order: 0; margin: 0; }
+  body.event-answers-page .event-tab-panel .event-answers > .event-answers__group--wide,
+  body.event-answers-page .event-tab-panel .event-answers__split > .event-answers__groups { order: 1; }
+  body.event-answers-page .event-tab-panel .event-answers__split > .event-answers__staycol,
+  body.event-answers-page .event-tab-panel .event-answers__split > .event-answers__partner-row { order: 2; }
+  body.event-answers-page .event-tab-panel .event-answers__headrow > .event-answers__ctas,
+  body.event-answers-page .event-tab-panel .event-answers__headrow > .event-year-nav { order: 3; }
+  body.event-answers-page .event-tab-panel .event-answers__split > .event-answers__lead { order: 4; }
+  body.event-answers-page .event-tab-panel .event-answers__split > .event-answers__side { order: 5; }
+  body.event-answers-page .event-tab-panel .event-answers > .event-answers__kpis { order: 6; }
+  body.event-answers-page .event-tab-panel > .event-answers__disclosure { order: 9; margin: 0; }
+}
+@media (max-width: 960px) {
+  /* Årsbrickorna var 28 px höga i mobil. */
+  body.event-answers-page .event-tab-panel .event-year-nav__item { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+}
+
+/* ── Consultant 2026-11-27 (natt): flikraden och tre tryckytor ─────────────── */
+
+/* Flikraden var 975 px bred oavsett skärm och gick utanför under 1 024 px.
+   Upp till 1 023 px är den fem lika breda spalter i den bredd som finns:
+   ikon över namn, underraden centrerad under (från 621 px; i mobil visas den inte). */
+@media not all and (min-width: 1024px) {
+  body.event-answers-page .event-tablist { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 4px; width: auto; min-width: 0; max-width: 100%; overflow: visible; box-sizing: border-box; }
+  body.event-answers-page .event-tablist .event-tab-label { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; width: auto; min-height: 48px; padding: 6px 4px; box-sizing: border-box; }
+  body.event-answers-page .event-tablist .event-tab-label__icon { margin: 0; }
+  body.event-answers-page .event-tablist .event-tab-label__text { display: grid; justify-items: center; min-width: 0; text-align: center; }
+  body.event-answers-page .event-tablist .event-tab-label strong { white-space: nowrap; }
+  body.event-answers-page .event-tablist .event-tab-label small { white-space: normal; text-align: center; line-height: 1.25; }
+}
+
+/* Tryckytor i sidhuvudet på pekskärm. Ort och land är löpande länkar i en rad:
+   de får sin höjd av luft över och under, som inte flyttar något annat. */
+@media (max-width: 960px) {
+  /* Luft och lika stor negativ marginal: rutan blir 45 px hog utan att raden flyttas. */
+  body.event-answers-page .hero-cards .event-where__place a { display: inline-block; padding-block: 14px; margin-block: -14px; }
+  body.event-answers-page .hero-cards .event-where__map,
+  body.event-answers-page .hero-cards .event-when__save { min-height: 44px; display: inline-flex; align-items: center; box-sizing: border-box; }
+  /* Sidhuvudets biljettknapp visas inte under 621 px (sajtens regel); har bara hojden. */
+  body.event-answers-page .hero-cards .event-hero-tickets { min-height: 44px; box-sizing: border-box; }
+}
+@media (min-width: 621px) and (max-width: 960px) {
+  /* Surfplatta: Save event och View on map till höger om datum och plats, som i
+     mobil, så att de större tryckytorna inte gör sidhuvudet högre. */
+  body.event-answers-page .hero-cards .hero-card--when,
+  body.event-answers-page .hero-cards .hero-card--where { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px; }
+  body.event-answers-page .hero-cards .hero-card--when > h2,
+  body.event-answers-page .hero-cards .hero-card--where > h2 { grid-column: 1 / -1; margin: 0; }
+  body.event-answers-page .hero-cards .hero-card--when > p,
+  body.event-answers-page .hero-cards .hero-card--where > p { grid-column: 1; margin: 0; }
+  body.event-answers-page .hero-cards .event-when__save { grid-column: 2; grid-row: 2; margin: 0; }
+  body.event-answers-page .hero-cards .event-where__map { grid-column: 2; grid-row: 2 / span 2; margin: 0; }
+}
+
+/* ── Consultant 2026-11-27 (natt, 2): ramen i 1 024 px och kartlänken på Visit ── */
+
+/* Från 1 024 px: flikraden fick sin bredd av texten (975 px sedan underraderna
+   blev 12 px) och sköt ut sidhuvudet och flikblocket 24 px till höger. Flikarna
+   får nu krympa till den bredd som finns; en underrad som inte ryms bryts. */
+@media (min-width: 1024px) {
+  body.event-answers-page .event-tabs,
+  body.event-answers-page .event-hero-banner { min-width: 0; max-width: 100%; box-sizing: border-box; }
+  body.event-answers-page .event-tablist { min-width: 0; max-width: 100%; box-sizing: border-box; }
+  body.event-answers-page .event-tablist .event-tab-label { min-width: 0; flex: 1 1 0; }
+  body.event-answers-page .event-tablist .event-tab-label__text { min-width: 0; }
+  body.event-answers-page .event-tablist .event-tab-label small { white-space: normal; }
+}
+
+/* Kartlänken på raden om närmaste station: 44 px på pekskärm. */
+@media (max-width: 960px) {
+  body.event-answers-page .event-answers__leadline .event-where__map,
+  body.event-answers-page #card-location .event-where__map { min-height: 44px; }
+}
+
+/* Sidfoten i mobil: AI-upplysningen i 12 px ryms inte pa en rad i 375 px och bryts darfor. */
+@media (max-width: 620px) {
+  html body.event-answers-page footer.os-footer .ai-disclosure.ai-disclosure.ai-disclosure.ai-disclosure { display: block; white-space: normal !important; }
+  body.event-answers-page footer.os-footer p { max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
+}
+/* Lankarna i korten (arssidorna): 44 px tryckyta pa pekskarm. */
+@media (max-width: 960px) {
+  body.event-answers-page .event-op-card__body a.event-op-card__link { display: inline-flex; align-items: center; min-height: 44px; }
+  body.event-answers-page .event-answers__hublinks { gap: 0; }
+}
+/* Surfplatta: titelkortet rymmer biljettknappens 44 px, sa att knappen inte sticker ut
+   over nasta kort (qa-validator, dev varv 1, 2026-11-28). */
+@media (min-width: 621px) and (max-width: 960px) {
+  body.event-answers-page .hero-cards .hero-card--title:has(.event-hero-tickets) { min-height: 52px; box-sizing: border-box; }
+  body.event-answers-page .hero-cards .hero-card--title .event-hero-tickets { top: 4px; }
+}
