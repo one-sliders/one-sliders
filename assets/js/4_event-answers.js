@@ -26,9 +26,9 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', collapseOnMobile);
   else collapseOnMobile();
 
-  // Bred skarm: nar en grupp oppnas krymper sidhuvudet (CSS) och gruppen
-  // rullas till svarsytans topp, sa att hela ytan blir lasyta. toggle bubblar
-  // inte, darfor fangas den i capture-fasen.
+  // Bred skarm: nar en grupp oppnas rullas den till svarsytans topp. Sidhuvudet
+  // andras aldrig ("ALLTID samma HERO") och inget annat avsnitt stangs. toggle
+  // bubblar inte, darfor fangas den i capture-fasen.
   document.addEventListener('toggle', function (e) {
     var g = e.target;
     if (!g || !g.classList || !g.classList.contains('event-answers__group') || g.classList.contains('event-answers__stay')) return;
