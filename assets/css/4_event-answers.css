@@ -1043,3 +1043,54 @@ body.event-answers-page .event-chart__value { font-size: 12px; }
   body.event-answers-page .event-stay-fields input,
   body.event-answers-page .event-stay-fields select { min-height: 44px; box-sizing: border-box; }
 }
+
+/* ── Hubben for ett event som byter plats (event.md §6.7, Anders 2026-12-03: "hubben e bara
+   info om ryder cup") ─────────────────────────────────────────────────────────────────
+   Heron bar ingen egen plats. Upplagorna star i ett block over datum- och platsrutornas yta,
+   i kolumner (Anders 2026-12-03: "kan du splitta i två kolumner"): nasta upplaga med hotell- och
+   biljettknappen, och upplagan efter. */
+body.event-answers-page .hero-cards .hero-card--next { grid-area: when / when / where / where; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: center; gap: 4px 14px; }
+body.event-answers-page .hero-cards .event-next__col { display: grid; gap: 1px; min-width: 0; }
+body.event-answers-page .hero-cards .event-next__col > * { margin: 0; }
+body.event-answers-page .hero-cards .event-next__col--later { border-left: 1px solid var(--os-line); padding-left: 12px; align-self: stretch; align-content: center; }
+body.event-answers-page .hero-cards .hero-card--next .event-next__name,
+body.event-answers-page .hero-cards .hero-card--next .event-next__name a { font-size: 16px; font-weight: 800; }
+body.event-answers-page .hero-cards .hero-card--next .event-next__when { font-weight: 700; }
+body.event-answers-page .event-next__ctas { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; align-items: center; }
+@media (max-width: 960px) {
+  body.event-answers-page .event-next__ctas .event-answers__cta { min-height: 44px; }
+}
+@media (max-width: 620px) {
+  body.event-answers-page .hero-cards .hero-card--next { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  body.event-answers-page .event-next__ctas { grid-column: 1 / -1; justify-content: stretch; flex-wrap: nowrap; gap: 6px; }
+  body.event-answers-page .event-next__ctas .event-answers__cta { flex: 1 1 auto; justify-content: center; gap: 4px; min-width: 0; padding: 0 6px; font-size: 13px; white-space: nowrap; }
+}
+/* Fliken som ligger pa den andra sidan (§6.7): en lank som ser ut som fliken. */
+body.event-answers-page .event-tablist a.event-tab-label--link { text-decoration: none; }
+/* Tryckytor i mobil (consultant 2026-12-04: "Ireland" 19 px, "Ryder Cup 2027" 21 px): minst 44 px. */
+@media (max-width: 960px) {
+  body.event-answers-page .hero-cards .hero-card--next .event-next__name a,
+  body.event-answers-page .hero-cards .hero-card--next .event-next__where a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+/* Kort som visar fragan och svarets forsta mening stangda (tab.openCards, consultant 2026-12-04: allt
+   ska rymmas utan rullning i 1280x800). Oppnat visas hela svaret i stallet for forsta meningen. */
+body.event-answers-page .event-answers details.event-answer--lead > summary { flex-wrap: wrap; row-gap: 4px; }
+body.event-answers-page .event-answers details.event-answer--lead .event-answer__lead { flex: 1 0 100%; order: 3; margin: 0; font-size: 14px; font-weight: 400; line-height: 1.45; color: var(--os-ink); }
+body.event-answers-page .event-answers details.event-answer--lead[open] .event-answer__lead { display: none; }
+/* Cirkeldiagram (Anders 2026-12-04): ring med en bit per rad, forklaringen bredvid. */
+body.event-answers-page .event-chart-pie { display: flex; align-items: center; gap: 16px; margin: 0; }
+body.event-answers-page .event-chart-pie__svg { flex: 0 0 120px; width: 120px; height: 120px; }
+body.event-answers-page .event-chart-pie__slice--1 { stroke: var(--theme, var(--os-primary)); }
+body.event-answers-page .event-chart-pie__slice--2 { stroke: color-mix(in srgb, var(--theme, var(--os-primary)) 40%, var(--os-surface)); }
+body.event-answers-page .event-chart-pie__slice--3 { stroke: var(--os-ink); }
+body.event-answers-page .event-chart-pie__legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; min-width: 0; }
+body.event-answers-page .event-chart-pie__row { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+body.event-answers-page .event-chart-pie__key { flex: 0 0 12px; width: 12px; height: 12px; border-radius: 3px; }
+body.event-answers-page .event-chart-pie__key--1 { background: var(--theme, var(--os-primary)); }
+body.event-answers-page .event-chart-pie__key--2 { background: color-mix(in srgb, var(--theme, var(--os-primary)) 40%, var(--os-surface)); }
+body.event-answers-page .event-chart-pie__key--3 { background: var(--os-ink); }
+body.event-answers-page .event-chart-pie__value { margin-left: auto; font-size: 16px; }
+/* Kompakt: ringen och forklaringen pa samma rad, aven i en smal kolumn. */
+body.event-answers-page .event-answers figure.event-chart-pie { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 14px; margin: 0; padding: 4px 0; }
+body.event-answers-page .event-answers figure.event-chart-pie .event-chart-pie__svg { flex: 0 0 64px; width: 64px; height: 64px; }
+body.event-answers-page .event-answers figure.event-chart-pie .event-chart-pie__legend { flex: 1 1 auto; }
