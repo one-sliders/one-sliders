@@ -4,16 +4,19 @@
 
 /* Flikar som 4_flik-event-template-tabs.css inte känner till. */
 #tab-tickets:checked ~ .event-tab-panels #panel-tickets,
-#tab-facts:checked ~ .event-tab-panels #panel-facts { display: block; }
+#tab-facts:checked ~ .event-tab-panels #panel-facts,
+#tab-editions:checked ~ .event-tab-panels #panel-editions { display: block; }
 
 body.event-answers-page #tab-tickets:checked ~ .event-tablist label[for="tab-tickets"],
-body.event-answers-page #tab-facts:checked ~ .event-tablist label[for="tab-facts"] {
+body.event-answers-page #tab-facts:checked ~ .event-tablist label[for="tab-facts"],
+body.event-answers-page #tab-editions:checked ~ .event-tablist label[for="tab-editions"] {
   background: var(--os-surface);
   border: 1px solid var(--theme, var(--os-primary));
   color: var(--theme, var(--os-primary));
 }
 body.event-answers-page #tab-tickets:checked ~ .event-tablist label[for="tab-tickets"] small,
-body.event-answers-page #tab-facts:checked ~ .event-tablist label[for="tab-facts"] small {
+body.event-answers-page #tab-facts:checked ~ .event-tablist label[for="tab-facts"] small,
+body.event-answers-page #tab-editions:checked ~ .event-tablist label[for="tab-editions"] small {
   color: var(--theme, var(--os-primary));
 }
 
@@ -387,7 +390,10 @@ body.event-answers-page #tab-facts:checked ~ .event-tablist label[for="tab-facts
 body.event-answers-page #tab-facts:checked ~ .event-tablist label[for="tab-facts"] strong,
 body.event-answers-page #tab-history:checked ~ .event-tablist label[for="tab-history"],
 body.event-answers-page #tab-history:checked ~ .event-tablist label[for="tab-history"] small,
-body.event-answers-page #tab-history:checked ~ .event-tablist label[for="tab-history"] strong { color: var(--answers-accent-text); }
+body.event-answers-page #tab-history:checked ~ .event-tablist label[for="tab-history"] strong,
+body.event-answers-page #tab-editions:checked ~ .event-tablist label[for="tab-editions"],
+body.event-answers-page #tab-editions:checked ~ .event-tablist label[for="tab-editions"] small,
+body.event-answers-page #tab-editions:checked ~ .event-tablist label[for="tab-editions"] strong { color: var(--answers-accent-text); }
 body.event-answers-page .event-tablist .event-tab-label { color: var(--os-ink); }
 body.event-answers-page .event-year-nav__item.is-current {
   background: var(--os-ink);
@@ -703,7 +709,8 @@ body.event-answers-page .event-tabs:has(> #tab-overview:focus-visible) label[for
 body.event-answers-page .event-tabs:has(> #tab-tickets:focus-visible) label[for="tab-tickets"],
 body.event-answers-page .event-tabs:has(> #tab-travel:focus-visible) label[for="tab-travel"],
 body.event-answers-page .event-tabs:has(> #tab-facts:focus-visible) label[for="tab-facts"],
-body.event-answers-page .event-tabs:has(> #tab-history:focus-visible) label[for="tab-history"] { outline: 2px solid var(--os-ink); outline-offset: 2px; }
+body.event-answers-page .event-tabs:has(> #tab-history:focus-visible) label[for="tab-history"],
+body.event-answers-page .event-tabs:has(> #tab-editions:focus-visible) label[for="tab-editions"] { outline: 2px solid var(--os-ink); outline-offset: 2px; }
 body.event-answers-page .event-answers__groups { grid-template-columns: minmax(0, 1fr); }
 body.event-answers-page .event-answers__groups > .event-answers__stay { grid-column: auto; }
 
@@ -880,6 +887,8 @@ body.event-answers-page .event-answers__kpi span { letter-spacing: 0.02em; }
   body.event-answers-page .hero-cards .hero-card--topic > * { margin: 0; }
   /* Flikarna: fem på en rad, namnet under ikonen. Underraden ryms inte i 12 px och visas inte här. */
   body.event-answers-page .event-tablist { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 4px; }
+  /* Sex flikar (med Editions) ryms inte på en rad i 12 px: tre och tre. */
+  body.event-answers-page .event-tablist:has(> :nth-child(6)) { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: row; }
   body.event-answers-page .event-tab-label { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 48px; padding: 4px 2px; }
   body.event-answers-page .event-tab-label__text { display: grid; justify-items: center; min-width: 0; }
   body.event-answers-page .event-tab-label strong { font-size: 12px; line-height: 1.2; white-space: nowrap; }
@@ -924,7 +933,8 @@ html body.event-answers-page footer.os-footer .ai-disclosure.ai-disclosure.ai-di
   body.event-answers-page .event-tabs:has(#tab-tickets:checked) #panel-tickets,
   body.event-answers-page .event-tabs:has(#tab-travel:checked) #panel-travel,
   body.event-answers-page .event-tabs:has(#tab-facts:checked) #panel-facts,
-  body.event-answers-page .event-tabs:has(#tab-history:checked) #panel-history { display: flex; flex-direction: column; gap: var(--answers-gap-block); }
+  body.event-answers-page .event-tabs:has(#tab-history:checked) #panel-history,
+  body.event-answers-page .event-tabs:has(#tab-editions:checked) #panel-editions { display: flex; flex-direction: column; gap: var(--answers-gap-block); }
   body.event-answers-page .event-tab-panel > .event-answers__headrow,
   body.event-answers-page .event-tab-panel > .event-op-row.event-answers,
   body.event-answers-page .event-tab-panel .event-answers > .event-answers__split { display: contents; }
@@ -948,6 +958,7 @@ html body.event-answers-page footer.os-footer .ai-disclosure.ai-disclosure.ai-di
 /* ── Consultant 2026-11-27 (natt): flikraden och tre tryckytor ─────────────── */
 
 /* Flikraden var 975 px bred oavsett skärm och gick utanför under 1 024 px.
+   Sex flikar (Editions, 2026-12-04) får sex spalter från 621 px; i mobil tre och tre (regeln ovan).
    Upp till 1 023 px är den fem lika breda spalter i den bredd som finns:
    ikon över namn, underraden centrerad under (från 621 px; i mobil visas den inte). */
 @media not all and (min-width: 1024px) {
@@ -1059,11 +1070,19 @@ body.event-answers-page .hero-cards .hero-card--next .event-next__name,
 body.event-answers-page .hero-cards .hero-card--next .event-next__name a { font-size: 16px; font-weight: 800; }
 body.event-answers-page .hero-cards .hero-card--next .event-next__when { font-weight: 700; }
 body.event-answers-page .event-next__ctas { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; align-items: center; }
+/* Partnernamn och provision vid heroknapparna (event.md §6.1.4; qa-validator 2026-12-04, Anders "Ja, gor sa"). */
+body.event-answers-page .event-next__ctas .event-next__note { flex: 1 0 100%; margin: 0; font-size: 12px; line-height: 1.3; color: var(--os-muted); text-align: right; }
+@media (max-width: 620px) {
+  body.event-answers-page .event-next__ctas .event-next__note { text-align: left; }
+}
 @media (max-width: 960px) {
   body.event-answers-page .event-next__ctas .event-answers__cta { min-height: 44px; }
 }
 @media (max-width: 620px) {
   body.event-answers-page .hero-cards .hero-card--next { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  /* Utan kolumnen "After that" tar upplagans kolumn hela bredden (qa-validator 2026-12-04: arenanamnet
+     brot over tre rader i 132 px, hogra halvan tom). */
+  body.event-answers-page .hero-cards .hero-card--next:not(:has(.event-next__col--later)) .event-next__col { grid-column: 1 / -1; }
   /* qa-validator 2026-12-04: knapparna krympte under sin text ("Hotels in Daytona Beach"); ryms de
      inte bredvid varandra far var och en egen rad. */
   body.event-answers-page .event-next__ctas { grid-column: 1 / -1; justify-content: stretch; flex-wrap: wrap; gap: 6px; }
@@ -1078,12 +1097,22 @@ body.event-answers-page .event-tablist a.event-tab-label--link { text-decoration
 @media (max-width: 960px) {
   body.event-answers-page .hero-cards .hero-card--next .event-next__name a,
   body.event-answers-page .hero-cards .hero-card--next .event-next__where a { display: inline-flex; align-items: center; min-height: 44px; }
+  /* Ocksa bredden: en kort ort (Doha, Rome) blev 43 px bred (qa-validator, mallen 2026-12-04). */
+  body.event-answers-page .hero-cards .hero-card--next .event-next__where a { min-width: 44px; justify-content: center; }
+}
+/* Hero-knapparna bryter raden i stallet for att ga utanfor kortet i mobil ("Tickets for <event> <ar>" pa
+   passerade arssidor; qa-validator, mallen 2026-12-04). */
+@media (max-width: 620px) {
+  body.event-answers-page .event-next__ctas .event-answers__cta { white-space: normal; text-align: center; max-width: 100%; min-width: 0; }
 }
 /* Kort som visar fragan och svarets forsta mening stangda (tab.openCards, consultant 2026-12-04: allt
    ska rymmas utan rullning i 1280x800). Oppnat visas hela svaret i stallet for forsta meningen. */
 body.event-answers-page .event-answers details.event-answer--lead > summary { flex-wrap: wrap; row-gap: 4px; }
 body.event-answers-page .event-answers details.event-answer--lead .event-answer__lead { flex: 1 0 100%; order: 3; margin: 0; font-size: 14px; font-weight: 400; line-height: 1.45; color: var(--os-ink); }
 body.event-answers-page .event-answers details.event-answer--lead[open] .event-answer__lead { display: none; }
+/* Pilen (summary::after) sitter mitt pa kortet; utan eget utrymme till hoger lopte forsta meningen under den
+   (qa-validator dev 2026-12-04, ryder-cup-2027: "Sunday", "points"). */
+body.event-answers-page .event-answers details.event-op-card.event-answer--lead > summary { padding-right: 32px; }
 /* Cirkeldiagram (Anders 2026-12-04): ring med en bit per rad, forklaringen bredvid. */
 body.event-answers-page .event-chart-pie { display: flex; align-items: center; gap: 16px; margin: 0; }
 body.event-answers-page .event-chart-pie__svg { flex: 0 0 120px; width: 120px; height: 120px; }
@@ -1101,3 +1130,34 @@ body.event-answers-page .event-chart-pie__value { margin-left: auto; font-size: 
 body.event-answers-page .event-answers figure.event-chart-pie { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 14px; margin: 0; padding: 4px 0; }
 body.event-answers-page .event-answers figure.event-chart-pie .event-chart-pie__svg { flex: 0 0 64px; width: 64px; height: 64px; }
 body.event-answers-page .event-answers figure.event-chart-pie .event-chart-pie__legend { flex: 1 1 auto; }
+
+/* ── Fliken Editions (Anders 2026-12-04: "en flik som säger års sidor.. en under flik år 1, 2, 3") ──
+   Underflikarna är länkar till årssidorna; det valda året är markerat. Korten på hubben är ett per år. */
+body.event-answers-page .event-subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 var(--answers-gap-block, 12px); }
+body.event-answers-page .event-subtabs__item {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 14px;
+  border: 1px solid var(--os-line); border-radius: 999px; background: var(--os-surface);
+  color: var(--answers-accent-text); font-size: 14px; font-weight: 700; text-decoration: none;
+}
+body.event-answers-page a.event-subtabs__item:hover,
+body.event-answers-page a.event-subtabs__item:focus-visible { border-color: var(--answers-accent-text); }
+body.event-answers-page .event-subtabs__item.is-current { background: var(--os-ink); border-color: var(--os-ink); color: var(--os-surface); }
+body.event-answers-page .event-answers > a.event-edition-card {
+  display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 14px 16px; text-decoration: none; color: var(--os-ink);
+}
+body.event-answers-page .event-edition-card__year { color: var(--answers-accent-text); font-size: 16px; font-weight: 700; }
+body.event-answers-page .event-edition-card__dates { font-size: 14px; }
+body.event-answers-page .event-edition-card__status { color: var(--os-muted); font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+body.event-answers-page a.event-edition-card:hover .event-edition-card__year,
+body.event-answers-page a.event-edition-card:focus-visible .event-edition-card__year { text-decoration: underline; }
+@media (max-width: 960px) {
+  body.event-answers-page .event-tab-panel > .event-subtabs { order: 0; margin: 0; }
+}
+@media (min-width: 621px) and (max-width: 1023px) {
+  body.event-answers-page .event-tablist:has(> :nth-child(6)) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+/* qa-validator dev 2026-12-04 (§6.1.9): datumlänken i vinnartabellens rad för nästa upplaga var 21 px hög i mobil.
+   Luft och lika stor negativ marginal: tryckytan blir 44 px utan att raden flyttas. */
+@media (max-width: 960px) {
+  body.event-answers-page tr.event-champions__upcoming td a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -12px; }
+}
