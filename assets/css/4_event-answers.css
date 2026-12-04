@@ -1024,7 +1024,9 @@ body.event-answers-page .event-answer__nation { display: inline-block; min-width
 /* Årtalet i vinnartabellen bryts inte ("202" / "6") i smal skärm. */
 @media (max-width: 620px) {
   body.event-answers-page .event-answer__table:not(.event-answer__table--stack) th:first-child { width: 48px; }
-  body.event-answers-page .event-answer__table:not(.event-answer__table--stack) tbody th[scope="row"] { overflow-wrap: normal; white-space: nowrap; }
+  /* Bryts mellan orden men aldrig inne i ett ord: "1977 (Dec)" blir två rader i stället för att
+     rinna in i nästa kolumn (developer 2026-12-04, Australian Open spelades två gånger 1977). */
+  body.event-answers-page .event-answer__table:not(.event-answer__table--stack) tbody th[scope="row"] { overflow-wrap: normal; word-break: keep-all; white-space: normal; }
 }
 
 /* Anders 2026-11-30: "Ja, listor". Svar pa Champions-fliken som punktlistor. */
@@ -1062,8 +1064,13 @@ body.event-answers-page .event-next__ctas { display: flex; flex-wrap: wrap; gap:
 }
 @media (max-width: 620px) {
   body.event-answers-page .hero-cards .hero-card--next { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  body.event-answers-page .event-next__ctas { grid-column: 1 / -1; justify-content: stretch; flex-wrap: nowrap; gap: 6px; }
-  body.event-answers-page .event-next__ctas .event-answers__cta { flex: 1 1 auto; justify-content: center; gap: 4px; min-width: 0; padding: 0 6px; font-size: 13px; white-space: nowrap; }
+  /* qa-validator 2026-12-04: knapparna krympte under sin text ("Hotels in Daytona Beach"); ryms de
+     inte bredvid varandra far var och en egen rad. */
+  body.event-answers-page .event-next__ctas { grid-column: 1 / -1; justify-content: stretch; flex-wrap: wrap; gap: 6px; }
+  body.event-answers-page .event-next__ctas .event-answers__cta { flex: 1 1 auto; justify-content: center; gap: 4px; padding: 0 6px; font-size: 13px; white-space: nowrap; }
+  /* Rankdiagrammet: etiketten bryts mellan orden i stallet for att rinna in under stapeln
+     (qa-validator 2026-12-04, "Limerick Junction train"). */
+  body.event-answers-page .event-answers .event-chart-rank-row .event-chart__country span { white-space: normal; overflow-wrap: normal; }
 }
 /* Fliken som ligger pa den andra sidan (§6.7): en lank som ser ut som fliken. */
 body.event-answers-page .event-tablist a.event-tab-label--link { text-decoration: none; }
