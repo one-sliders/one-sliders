@@ -1070,10 +1070,28 @@ body.event-answers-page .hero-cards .hero-card--next .event-next__name,
 body.event-answers-page .hero-cards .hero-card--next .event-next__name a { font-size: 16px; font-weight: 800; }
 body.event-answers-page .hero-cards .hero-card--next .event-next__when { font-weight: 700; }
 body.event-answers-page .event-next__ctas { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; align-items: center; }
-/* Partnernamn och provision vid heroknapparna (event.md §6.1.4; qa-validator 2026-12-04, Anders "Ja, gor sa"). */
-body.event-answers-page .event-next__ctas .event-next__note { flex: 1 0 100%; margin: 0; font-size: 12px; line-height: 1.3; color: var(--os-muted); text-align: right; }
+/* "Partner links" med i-knapp under heroknapparna (event.md §6.1.4; Anders 2026-12-05: "ett litet 'I' och om
+   man hovrar far man mer info"). Rutan ligger ovanpa sidan och andrar aldrig herons hojd. */
+body.event-answers-page .event-next__ctas .event-next__partners { flex: 1 0 100%; position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin: 0; font-size: 12px; line-height: 1.3; color: var(--os-muted); }
+body.event-answers-page .event-next__info { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: transparent; color: inherit; font: italic 700 12px/1 Georgia, serif; cursor: pointer; }
+body.event-answers-page .event-next__info:focus-visible { outline: 2px solid var(--os-accent); outline-offset: 2px; }
+body.event-answers-page .event-next__tip { display: none; position: absolute; z-index: 30; top: calc(100% + 4px); right: 0; width: max-content; max-width: min(280px, calc(100vw - 32px)); padding: 8px 10px; border: 1px solid var(--os-line); border-radius: 8px; background: var(--os-surface); color: var(--os-ink); box-shadow: 0 6px 18px rgba(0, 0, 0, .18); font-size: 13px; font-style: normal; line-height: 1.4; text-align: left; white-space: normal; }
+body.event-answers-page .event-next__partners.is-open .event-next__tip { display: block; }
+@media (hover: hover) {
+  body.event-answers-page .event-next__partners:not(.is-dismissed):hover .event-next__tip { display: block; }
+}
+@media (min-width: 961px) {
+  body.event-answers-page .hero-cards .hero-card--next { overflow: visible; }
+  /* Heron klipper sitt innehall pa bred skarm (event-hero-banner overflow: hidden): rutan oppnas uppat. */
+  body.event-answers-page .event-next__tip { top: auto; bottom: calc(100% + 4px); }
+}
+@media (max-width: 960px) {
+  /* Tryckytan minst 44 x 44; ringen ar fortfarande liten. */
+  body.event-answers-page .event-next__info { width: 44px; height: 44px; margin: -13px -13px -13px -9px; border: 0; background: radial-gradient(circle, transparent 8px, currentColor 8px 9px, transparent 9.5px); }
+}
 @media (max-width: 620px) {
-  body.event-answers-page .event-next__ctas .event-next__note { text-align: left; }
+  body.event-answers-page .event-next__ctas .event-next__partners { justify-content: flex-start; }
+  body.event-answers-page .event-next__tip { left: 0; right: auto; }
 }
 @media (max-width: 960px) {
   body.event-answers-page .event-next__ctas .event-answers__cta { min-height: 44px; }

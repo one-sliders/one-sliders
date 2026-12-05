@@ -42,4 +42,36 @@
     if (window.requestAnimationFrame) window.requestAnimationFrame(function () { window.requestAnimationFrame(align); });
     else align();
   }, true);
+
+  // "Partner links" i heron (event.md §6.1.4): i-knappen oppnar rutan pa tryck och med tangentbordet
+  // (Enter/Mellanslag ar ett klick); Escape och tryck utanfor stanger. Hover sköts i CSS.
+  function closeTips(except) {
+    var open = document.querySelectorAll('.event-next__partners.is-open');
+    for (var i = 0; i < open.length; i++) {
+      if (open[i] === except) continue;
+      open[i].classList.remove('is-open');
+      var b = open[i].querySelector('.event-next__info');
+      if (b) b.setAttribute('aria-expanded', 'false');
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.event-next__info') : null;
+    var wrap = btn ? btn.closest('.event-next__partners') : null;
+    closeTips(wrap);
+    if (!wrap) return;
+    var open = !wrap.classList.contains('is-open');
+    wrap.classList.toggle('is-open', open);
+    wrap.classList.remove('is-dismissed');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var open = document.querySelectorAll('.event-next__partners.is-open, .event-next__partners:hover');
+    for (var i = 0; i < open.length; i++) open[i].classList.add('is-dismissed');
+    closeTips(null);
+  });
+  document.addEventListener('mouseout', function (e) {
+    var w = e.target.closest ? e.target.closest('.event-next__partners.is-dismissed') : null;
+    if (w && !w.contains(e.relatedTarget)) w.classList.remove('is-dismissed');
+  });
 })();
