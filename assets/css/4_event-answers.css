@@ -1131,6 +1131,9 @@ body.event-answers-page .event-answers details.event-answer--lead[open] .event-a
 /* Pilen (summary::after) sitter mitt pa kortet; utan eget utrymme till hoger lopte forsta meningen under den
    (qa-validator dev 2026-12-04, ryder-cup-2027: "Sunday", "points"). */
 body.event-answers-page .event-answers details.event-op-card.event-answer--lead > summary { padding-right: 32px; }
+/* Samma for vanliga kort: "padding: 4px 10px" pa .event-op-card > summary vager tyngre an pilens 30px,
+   sa en lang fraga i ett oppnat kort lopte in under pilen vid 375 px (check-rendering, british-grand-prix-2024). */
+body.event-answers-page .event-answers details.event-op-card:not(.event-answers__kpi) > summary { padding-right: 30px; }
 /* Cirkeldiagram (Anders 2026-12-04): ring med en bit per rad, forklaringen bredvid. */
 body.event-answers-page .event-chart-pie { display: flex; align-items: center; gap: 16px; margin: 0; }
 body.event-answers-page .event-chart-pie__svg { flex: 0 0 120px; width: 120px; height: 120px; }
@@ -1178,4 +1181,21 @@ body.event-answers-page a.event-edition-card:focus-visible .event-edition-card__
    Luft och lika stor negativ marginal: tryckytan blir 44 px utan att raden flyttas. */
 @media (max-width: 960px) {
   body.event-answers-page tr.event-champions__upcoming td a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -12px; }
+}
+
+/* qa-validator dev 2026-12-05 (§6.1.9, British och Singapore GP): sidhuvudets ikonlänkar var 36 px breda
+   (ios-action vid 375, nav-icon vid 768) och "Singapore Grand Prix 2027" klipptes i titelraden.
+   Tryckytan blir 44×44 och titeln får två rader i stället för att klippas; raden blir inte högre.
+   oneslider-core.js lägger titelns stil med !important (os-ios-nav-runtime-style); regeln här är mer specifik. */
+@media (max-width: 960px) {
+  body.event-answers-page .ios-action,
+  body.event-answers-page .ios-more { min-width: 44px; min-height: 44px; }
+  body.event-answers-page nav.top-menu .nav-icon { width: 44px; height: 44px; }
+  body.event-answers-page .ios-nav .ios-title {
+    white-space: normal !important; font-size: 14px !important; line-height: 1.15 !important;
+    display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+  }
+  /* Fyra ikoner à 44 px ryms inte i en tredjedel av raden mellan ca 480 och 700 px: de lade sig över
+     titeln (534 px: titeln slutade vid 352, forsta ikonen borjade vid 347). Ikonerna far sin egen bredd. */
+  body.event-answers-page .ios-nav { grid-template-columns: minmax(44px, 1fr) minmax(0, auto) auto !important; }
 }
