@@ -1,0 +1,207 @@
+/* Shared slider stays in charge of the hero, navigation, theme and reading view. */
+[data-theme=sports] .hero-img { object-position:66% 76% }
+[data-theme=road] .hero-img { object-position:60% 61% }
+.hero:after { background:linear-gradient(90deg,#071d39 0 19%,#071d39ec 30%,#071d39aa 43%,#071d393b 62%,transparent 79%) }
+.hero .meta { text-shadow:0 1px 4px #04162a }
+.place .season { margin-left:.28em }
+.mast nav a[href$="/categories/index.html"] { color:var(--blue) }
+.card .heading { margin-bottom:12px }
+.card .heading h3 { margin:0 }
+.card h2 .icon { color:var(--blue) }
+.jump-to,.guide-link,.entry,.race-link,.question summary,.fact-link summary,#finder .results a { display:flex; align-items:center }
+.jump-to { gap:6px; font-size:clamp(13px,1.05vw,16px); color:var(--blue); font-weight:680; letter-spacing:-.01em; width:fit-content }
+.jump-to:hover { text-decoration:underline; text-underline-offset:4px }
+.guide-link,.entry,.race-link,.fact-link summary { gap:clamp(9px,1vw,16px); line-height:1.3 }
+.guide-link img,.entry img,.race-link img { border-radius:9px; flex:none; object-fit:cover; width:clamp(66px,6.4vw,100px); height:clamp(44px,6.7svh,74px) }
+.guide-link b,.entry b,.race-link b,.fact-link b { font-size:clamp(14px,1.19vw,19px); letter-spacing:-.02em; font-weight:680 }
+.guide-link small,.entry small,.race-link small,.fact-link small { font-size:clamp(12px,.99vw,15px); color:var(--muted); margin-top:4px; display:block }
+.guide-link .icon,.entry .icon,.question .icon,.fact-link .i-next,.race-link .icon { margin-left:auto; color:var(--blue); width:18px; stroke-width:2.3 }
+:is(.guide-link,.entry,.question summary,.fact-link summary,.race-link,#finder .results a):hover { color:var(--blue) }
+.guides { padding-bottom:calc(var(--pad)*.46) }
+.guides .heading { margin-bottom:5px }
+.guides.watching .guide-link b { font-size:clamp(13px,1.02vw,16px) }
+.layout:not(:has(#calendar:not([hidden]))) .watching,
+html:not(.ready) .watching,
+.ready .layout:has(#calendar:not([hidden])) .guides:not(.watching),
+.layout:has(#events:not([hidden])) .guides .jump-to { display:none }
+.guide-link { flex:1; padding:7px 0 }
+.guide-link+.guide-link,.question+.question,.fact-link+.fact-link { border-top:1px solid var(--edge) }
+.card.directory { grid-column:1/-1; padding-bottom:var(--pad) }
+.entries { flex:1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(8px,.9vw,16px) }
+.tile { isolation:isolate; position:relative; overflow:hidden; border-radius:12px; background:#102640; color:white; display:flex; align-items:flex-end; justify-content:space-between; padding:12px 15px; line-height:1.2 }
+.tile img,.tile:before,.answer-art>* { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+.tile img { z-index:-2; transition:transform .3s }
+.tile:before { content:""; z-index:-1; background:linear-gradient(10deg,#031936e8 2%,#061b37a8 29%,transparent 77%) }
+.tile:hover img { transform:scale(1.06) }
+.tile b { font-size:clamp(16px,1.45vw,22px); letter-spacing:-.025em; font-weight:720; text-shadow:0 1px 4px #001026 }
+.tile .icon { width:21px; height:21px; stroke-width:2.2 }
+.tile:hover .icon { color:var(--lime) }
+.directory:not(.featured) { padding-block:calc(var(--pad)*.7) }
+.directory:not(.featured) .heading { margin-bottom:8px }
+.directory:not(.featured) .entries { gap:0 var(--pad) }
+.directory:not(.featured) .entry { padding:4px 0; gap:10px; min-height:42px }
+.entry img { width:clamp(44px,4vw,65px); height:clamp(32px,4.6svh,48px); border-radius:7px }
+.entry b { font-size:clamp(13px,1.07vw,17px) }
+.entry .icon { width:15px }
+.entry small { font-size:12px; margin-top:1px }
+.ready .sports:not(.racing) .entry small,.ready .competitions .entry small { display:none }
+.sports:not(.racing) .entry:nth-child(n+4),:is(.racing,.race-dates,.competitions) .entry:nth-child(n+3) { border-top:1px solid var(--edge) }
+:is(.racing,.race-dates,.competitions) .entries { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.racing .entry img { width:27%; height:66px }
+.race-dates .entries { grid-template-rows:repeat(5,1fr); grid-auto-flow:column }
+.race-dates .entry:nth-child(6) { border-top:0 }
+.race-dates .entry:nth-child(2) { border-top:1px solid var(--edge) }
+.entry time { margin-left:auto; color:var(--blue); font-weight:660; font-size:clamp(12px,1vw,16px); white-space:nowrap }
+.entry time+.icon { margin-left:0 }
+.entry span { min-width:0 }
+
+/* The first answer stays open. Each additional question uses the shared native reader. */
+[data-theme=road] .os-slide { grid-template-columns:minmax(0,1.04fr) minmax(0,1fr) }
+.answer { gap:clamp(7px,1.28svh,15px); scroll-margin-top:100vh }
+.answer h3 { margin:0; font-size:clamp(17px,1.4vw,22px) }
+.answer p { color:var(--muted); font-size:clamp(14px,1.1vw,18px); letter-spacing:-.012em; line-height:1.48 }
+.answer-art { flex:1; position:relative; border-radius:11px; min-height:76px; overflow:hidden; background:var(--bg) }
+.answer-art svg { padding:6px; color:var(--ink) }
+.answer .jump-to { min-height:24px }
+.questions,.fact-list { padding-bottom:calc(var(--pad)*.45) }
+.question,.fact-link { flex:1; display:flex }
+.question[open],.fact-link[open] { display:block }
+.question summary,.fact-link summary { width:100%; min-height:44px; padding-block:5px; gap:9px; font-size:clamp(14px,1.1vw,18px); line-height:1.35; font-weight:630; letter-spacing:-.016em }
+.race-link { padding:12px; margin-top:20px; background:var(--soft); border-radius:12px }
+#reader:has(.race-link) .detail p { color:var(--ink); font-size:16px; margin:0 }
+.fact-link .icon:first-child { color:var(--blue); width:30px; height:26px }
+.following ul { flex:1; list-style:none; margin:0; padding:4px 0 9px; display:grid }
+.following li { display:grid; align-items:center; grid-template-columns:94px 1fr 40px; gap:9px; font-size:14px }
+.following meter { width:100%; height:18px }
+.following meter::-webkit-meter-bar { border:none; background:var(--soft) }
+.following meter::-webkit-meter-optimum-value { background:var(--blue); border-radius:9px }
+.following meter::-moz-meter-bar { background:var(--blue); border-radius:9px }
+.following small { color:var(--muted); font-size:12px }
+.following small a { text-decoration:underline; text-underline-offset:2px }
+.detail .kpi+.kpi { border-top:1px solid var(--edge); padding-top:10px; margin-top:10px }
+.detail .kpi strong { color:var(--blue); margin-right:10px }
+.detail .kpi em { display:block; color:var(--muted); font-style:normal }
+.detail table a,.detail p a { color:var(--blue) }
+#finder[open] { display:flex; flex-direction:column; height:min(76svh,650px) }
+#finder header { flex:none }
+.query { padding:16px 22px 6px }
+.query label { display:block; position:relative }
+.query .icon { position:absolute; left:13px; top:12px; color:var(--muted) }
+.query input { padding-left:44px }
+.query p { color:var(--muted); font-size:13px; margin:10px 0 0 }
+.results { overflow:auto; overscroll-behavior:contain; padding:0 22px 12px }
+.results a { justify-content:space-between; gap:12px; min-height:52px; padding:10px 0; border-bottom:1px solid var(--edge); font-size:15px; font-weight:645; letter-spacing:-.01em }
+.results a:focus-visible { outline-offset:-2px }
+.results a>small { font-weight:550; color:var(--muted); font-size:12px }
+.results .entry { justify-content:flex-start }
+.results .entry b { font-size:15px }
+@media(min-width:961px) and (max-width:1150px) {
+  .event-tablist { gap:1.6vw }
+  .guides { padding-inline:14px }
+  .guides .heading h2,.card h3 { font-size:17px }
+  .guide-link { gap:9px }
+  .guide-link img { width:58px }
+  .guide-link small,.entry small { font-size:11px }
+  .race-dates .entry .icon { display:none }
+  .race-dates .entry img { width:38px }
+  .sports:not(.racing) .entry .icon { display:none }
+  .answer { gap:7px }
+}
+@media(max-height:760px) and (min-width:701px) {
+  .answer { gap:7px }
+  .guide-link img { height:44px }
+  .entry img { height:32px }
+}
+@media(max-height:800px) and (min-width:961px) {
+  .directory.race-dates { padding-block:12px }
+  .directory.race-dates .entry { padding-block:2px }
+  .guides.watching { padding-block:16px 10px }
+  .guides.watching .guide-link { padding-block:4px }
+  .guides.watching .guide-link b { font-size:13px }
+}
+@media(max-width:960px) {
+  .hero:after { background:linear-gradient(90deg,#071d39 15%,#071d39cc 40%,#071d3926 84%) }
+  .hero .meta { max-width:375px }
+  .guides { min-height:auto; padding:12px 16px 7px }
+  .guide-link { min-height:56px }
+  .answer { gap:7px }
+  .entry img { height:31px }
+  .jump-to { position:relative }
+  .jump-to:after { content:""; position:absolute; inset:-10px 0 }
+}
+@media(min-width:701px) and (max-width:960px) {
+  .guides { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:12px }
+  .guides .heading { grid-column:1/-1 }
+  .guide-link+.guide-link { border:0 }
+  .guide-link .icon { display:none }
+  .guide-link img { width:54px }
+  .race-dates .entry .icon { display:none }
+}
+@media(max-width:700px) {
+  .hero { min-height:clamp(205px,27svh,245px) }
+  .hero:after { background:linear-gradient(90deg,#031832eb,transparent 93%),linear-gradient(0deg,#061a36e8 8%,#07173190 39%,transparent 80%) }
+  .hero h1 { font-size:clamp(44px,13vw,63px) }
+  .hero .meta { max-width:335px; font-size:13px; line-height:1.35 }
+  [data-theme=road] .hero-img { object-position:88% 62% }
+  .actions { grid-template-columns:1fr 1fr }
+  .actions a { padding-inline:6px; white-space:nowrap; gap:6px }
+  .kicker { font-size:11px }
+  .event-tablist a { font-size:11.5px }
+  [data-theme=road] .os-slide { grid-template-columns:100% }
+  .card .heading { margin-bottom:9px }
+  .guides .heading { margin-bottom:3px }
+  .os-slide .card.directory { padding:12px }
+  .entries { gap:7px; grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .tile { padding:8px 10px; min-height:clamp(63px,9.4svh,98px); border-radius:9px }
+  .tile b { font-size:15px }
+  .tile .icon { width:17px; height:17px }
+  .guide-link { padding-block:6px }
+  .guide-link img,.race-link img { width:68px; height:42px }
+  .guide-link small { margin-top:2px }
+  .guides:not(.watching) { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; padding:12px }
+  .guides:not(.watching) .heading { grid-column:1/-1; margin:0 }
+  .guides:not(.watching) .guide-link { flex-direction:column; padding:0; text-align:center; gap:5px; border-top:0 }
+  .guides:not(.watching) img { width:100%; height:clamp(48px,14vw,76px) }
+  .guides:not(.watching) b { display:block; font-size:12px; line-height:1.25 }
+  .guides:not(.watching) :is(small,.guide-link .icon) { display:none }
+  .os-slide:not(#panel-facts) .card.featured { padding:12px }
+  .sports:not(.racing) .entry:nth-child(3) { border-top:1px solid var(--edge) }
+  .sports:not(.racing) .entry .icon { display:none }
+  .directory:not(.featured) .entries { column-gap:10px }
+  .directory:not(.featured) .entry { gap:7px; min-height:46px }
+  .directory:not(.featured) .entry img { width:38px; height:31px }
+  :is(.race-dates,.racing,.competitions) .entries { grid-template-columns:1fr; grid-auto-flow:row }
+  .directory:is(.race-dates,.racing,.competitions) .entry+.entry { border-top:1px solid var(--edge) }
+  .directory:is(.race-dates,.racing,.competitions) .entry img { width:49px }
+  .os-slide .card.answer { padding:11px 14px; gap:7px }
+  .answer-art { flex:none; height:clamp(80px,24vw,122px) }
+  .answer-art svg { padding:4px }
+  .answer p,.question summary { font-size:13px }
+  .answer p { line-height:1.42 }
+  .question summary { min-height:44px }
+  .questions h3 { margin:2px 0 0 }
+  .following li { min-height:28px }
+  .following small { margin-bottom:8px }
+  .fact-link summary { min-height:60px }
+  .query { padding:12px 15px 5px }
+  .results { padding:0 15px 12px }
+  .results a { font-size:14px }
+}
+@media(max-width:380px) {
+  .actions a { gap:4px; padding-inline:4px; font-size:12px }
+  .actions .icon { width:16px }
+  .event-tablist a { min-width:0 }
+  .kicker .place { padding-left:7px }
+  .entry b { font-size:12px }
+  .tile { padding-inline:8px }
+  .tile b { font-size:14px }
+}
+@media(max-width:360px) {
+  .place .season { display:none }
+  .event-tablist { display:flex; gap:0 }
+  .event-tablist a { flex-direction:column; font-size:11px }
+  .actions .icon { display:none }
+  .hero .kicker { gap:7px }
+  .hero .topic { font-size:10.5px }
+  .hero .place { font-size:10px }
+}

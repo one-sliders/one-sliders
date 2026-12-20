@@ -1,601 +1,224 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
+
   <!-- OneSlider core v4 -->
-  <link rel="stylesheet" href="../../../assets/css/oneslider-core.css"><link rel="stylesheet" href="../../../assets/css/1_colours.css"><link rel="stylesheet" href="../../../assets/css/1_typography.css">
-    <link rel="stylesheet" href="../../../assets/css/categories.css">
-<link rel="preload" as="image" href="/content/categories/culture/awards/events/img/oscars-hero-768.webp">
-  <script defer src="../../../assets/js/oneslider-core.js"></script>
-    <script defer src="../../../assets/js/categories.js"></script>
+  
+    
+
+  
+    
 <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="alternate" hreflang="x-default" href="https://one-sliders.com/content/categories/culture/awards.html">
   <link rel="alternate" hreflang="en" href="https://one-sliders.com/content/categories/culture/awards.html">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="twitter:image" content="https://one-sliders.com/content/categories/culture/awards/events/img/oscars-hero.png">
-  <meta name="twitter:description" content="Awards brings together ceremonies, winners, nominees, records and awards-week planning across culture.">
-  <meta name="twitter:title" content="Culture Awards">
+  <meta name="twitter:description" content="Find dates and locations for BET Awards, Emmy Awards and MTV Video Music Awards. Browse the Culture Awards guide for related events.">
+  <meta name="twitter:title" content="Culture Awards | Event dates and guides">
   <meta name="robots" content="index,follow">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:type" content="website">
-  <meta property="og:description" content="Awards brings together ceremonies, winners, nominees, records and awards-week planning across culture.">
-  <meta property="og:title" content="Culture Awards">
-  <meta name="description" content="Awards brings together ceremonies, winners, nominees, records and awards-week planning across culture.">
+  <meta property="og:description" content="Find dates and locations for BET Awards, Emmy Awards and MTV Video Music Awards. Browse the Culture Awards guide for related events.">
+  <meta property="og:title" content="Culture Awards | Event dates and guides">
+  <meta name="description" content="Find dates and locations for BET Awards, Emmy Awards and MTV Video Music Awards. Browse the Culture Awards guide for related events.">
   <meta property="og:url" content="https://one-sliders.com/content/categories/culture/awards.html">
   <link rel="canonical" href="https://one-sliders.com/content/categories/culture/awards.html">
   <link rel="icon" href="../../../assets/icons/favicon.ico" sizes="any">
   <link rel="icon" href="../../../assets/icons/one-sliders-icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../../assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="../../../assets/icons/site.webmanifest">
-<title>Culture Awards</title>
+<title>Culture Awards | Event dates and guides</title>
   <meta property="og:image" content="https://one-sliders.com/content/categories/culture/awards/events/img/oscars-hero.png">
   <meta name="content-language" content="en">
-  <style>
-    :root {
-      --theme: var(--os-primary);
-      --accent: var(--os-accent);
-      --accent-2: var(--os-compare-blue);
-      --ink: var(--os-ink);
-      --muted: var(--os-muted);
-      --paper: var(--os-bg);
-      --line: var(--os-line);
-      --surface: var(--os-surface);
-      --panel: color-mix(in srgb, var(--os-surface) 92%, var(--os-transparent));
-      --panel-soft: color-mix(in srgb, var(--os-surface) 78%, var(--os-transparent));
-      --type-film: var(--os-compare-blue);
-      --type-film-soft: color-mix(in srgb, var(--os-compare-blue) 20%, var(--os-surface));
-      --type-music: var(--os-accent);
-      --type-music-soft: color-mix(in srgb, var(--os-accent) 20%, var(--os-surface));
-      --type-tv: var(--os-purple);
-      --type-tv-soft: color-mix(in srgb, var(--os-purple) 20%, var(--os-surface));
-      --type-theatre: var(--os-gold);
-      --type-theatre-soft: color-mix(in srgb, var(--os-gold) 22%, var(--os-surface));
-    }
-    * { box-sizing: border-box; }
-    html,
-    body {
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 74% 18%, color-mix(in srgb, var(--accent-2) 10%, var(--os-transparent)), var(--os-transparent) 34%),
-        linear-gradient(180deg, var(--paper) 0%, var(--surface) 100%);
-      color: var(--ink);
-      font-family: var(--os-font-sans);
-    }
-    body.awards-onepage.os-has-ios-nav { padding-top: 0 !important; }
-    a { color: inherit; }
-    .top-menu {
-      position: fixed;
-      top: 0;
-      right: 0;
-      left: 0;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 8px clamp(14px,3vw,36px);
-      background: color-mix(in srgb, var(--os-chrome-bg) 92%, var(--os-transparent));
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(16px);
-    }
-    .top-menu a {
-      flex: 0 0 auto;
-      padding: 8px 11px;
-      border-radius: 999px;
-      color: var(--os-chrome-muted);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .top-menu a:hover,
-    .top-menu a.active { background: var(--theme); color: var(--paper); }
-    .nav-icon {
-      flex: 0 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      color: var(--os-chrome-muted);
-      text-decoration: none;
-      transition: background .12s, color .12s;
-    }
-    .nav-icon svg { width: 22px; height: 22px; display: block; }
-    .nav-divider {
-      width: 1px;
-      height: 18px;
-      background: var(--line);
-      flex: 0 0 auto;
-      align-self: center;
-    }
-    .awards-shell {
-      position: fixed;
-      inset: 0;
-      display: grid;
-      align-items: stretch;
-      padding: 64px 26px 36px;
-      overflow: hidden;
-    }
-    .awards-brief {
-      display: grid;
-      grid-template-columns: minmax(360px, .56fr) minmax(650px, 1fr);
-      gap: 26px;
-      min-height: 0;
-      padding: 22px;
-      border: 1px solid var(--line);
-      border-radius: 26px;
-      background: var(--panel);
-      box-shadow: 0 18px 60px color-mix(in srgb, var(--os-scrim) 44%, var(--os-transparent));
-      backdrop-filter: blur(18px);
-    }
-    .awards-brief__copy {
-      position: relative;
-      display: grid;
-      grid-template-rows: 246px auto 1fr;
-      min-width: 0;
-      min-height: 0;
-      overflow: hidden;
-    }
-    .awards-hero-image {
-      min-height: 0;
-      border-radius: 12px;
-      background: url("/content/categories/culture/awards/events/img/golden-globe-awards-hero-768.webp") center / cover no-repeat;
-      box-shadow: 0 12px 34px color-mix(in srgb, var(--os-scrim) 32%, var(--os-transparent));
-    }
-    .hero-title {
-      margin: 24px 0 0;
-      font-size: clamp(64px,7vw,104px);
-      line-height: .82;
-      letter-spacing: 0;
-      color: var(--ink);
-    }
-    .topic-card {
-      display: grid;
-      grid-template-columns: 92px minmax(0, 1fr);
-      grid-template-rows: auto auto auto;
-      column-gap: 12px;
-      align-items: center;
-      width: min(100%, 414px);
-      margin-top: 0;
-      padding: 8px 11px 8px 8px;
-      border: 1px solid color-mix(in srgb, var(--accent) 36%, var(--os-transparent));
-      border-radius: 14px;
-      background: var(--surface);
-      color: var(--ink);
-      text-decoration: none;
-      box-shadow: 0 12px 28px color-mix(in srgb, var(--os-scrim) 24%, var(--os-transparent));
-      overflow: hidden;
-    }
-    .topic-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-    .topic-card img {
-      grid-row: 1 / 4;
-      width: 92px;
-      height: 62px;
-      border-radius: 10px;
-      object-fit: cover;
-    }
-    .topic-card span {
-      color: var(--accent);
-      font-size: 11px;
-      font-weight: 900;
-      text-transform: uppercase;
-    }
-    .topic-card strong {
-      display: block;
-      color: var(--ink);
-      font-size: 17px;
-      line-height: 1.05;
-    }
-    .topic-card p {
-      margin: 2px 0 0;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 800;
-      line-height: 1.15;
-    }
-    .award-left-stack {
-      display: grid;
-      gap: 10px;
-      align-self: end;
-      min-height: 0;
-    }
-    .award-panel-card {
-      min-width: 0;
-      min-height: 0;
-      padding: 10px 16px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: var(--surface);
-      box-shadow: 0 12px 28px color-mix(in srgb, var(--os-scrim) 24%, var(--os-transparent));
-      overflow: hidden;
-    }
-    .award-panel-card h2,
-    .award-panel-card h3 {
-      margin: 0 0 7px;
-      color: var(--ink);
-      font-size: 20px;
-      line-height: 1;
-    }
-    .award-bars {
-      display: grid;
-      gap: 8px;
-    }
-    .award-bar-row {
-      display: grid;
-      grid-template-columns: minmax(74px, .45fr) minmax(0, 1fr) 24px;
-      align-items: center;
-      gap: 10px;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--ink);
-    }
-    .award-bar-row i {
-      position: relative;
-      height: 12px;
-      border-radius: 999px;
-      background: var(--os-primary-soft);
-      overflow: hidden;
-    }
-    .award-bar-row i::before {
-      content: "";
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: var(--w);
-      border-radius: inherit;
-      background: var(--type-color, linear-gradient(90deg, var(--accent), var(--accent-2)));
-    }
-    .award-bar-row--film { --type-color: var(--type-film); }
-    .award-bar-row--music { --type-color: var(--type-music); }
-    .award-bar-row--tv { --type-color: var(--type-tv); }
-    .award-bar-row--theatre { --type-color: var(--type-theatre); }
-    .bar--10 { --w: 10%; }
-    .bar--12 { --w: 12%; }
-    .bar--24 { --w: 24%; }
-    .bar--30 { --w: 30%; }
-    .bar--40 { --w: 40%; }
-    .bar--50 { --w: 50%; }
-    .bar--72 { --w: 72%; }
-    .awards-brief__panel {
-      display: grid;
-      grid-template-rows: minmax(0, 1fr);
-      min-width: 0;
-      min-height: 0;
-      padding: 18px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: var(--panel-soft);
-      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) 70%, var(--os-transparent));
-      overflow: hidden;
-    }
-    .award-dashboard {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      grid-template-rows: minmax(0, 1.15fr) minmax(0, .85fr) minmax(0, 1fr);
-      gap: 8px;
-      min-height: 0;
-      overflow: hidden;
-    }
-    .season-grid {
-      display: grid;
-      grid-column: 1 / -1;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 8px;
-      min-height: 0;
-    }
-    .months {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0,1fr));
-      gap: 6px;
-      min-height: 0;
-    }
-    .month {
-      display: grid;
-      align-content: space-between;
-      min-height: 50px;
-      padding: 8px 9px;
-      border-radius: 12px;
-      background: var(--type-film);
-      color: var(--paper);
-      font-size: 12px;
-      font-weight: 900;
-    }
-    .month strong {
-      display: block;
-      margin-top: 4px;
-      font-size: 24px;
-      color: inherit;
-    }
-    .month.is-hot {
-      background: var(--type-music);
-      color: var(--paper);
-      border: 1px solid color-mix(in srgb, var(--os-on-image) 40%, var(--os-transparent));
-    }
-    .month.is-hot strong { color: inherit; }
-    .event-grid {
-      display: grid;
-      grid-column: 1 / -1;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 8px;
-      min-height: 0;
-    }
-    .event-card {
-      display: grid;
-      grid-template-rows: 44px 13px 16px;
-      min-width: 0;
-      min-height: 0;
-      padding: 0 10px 6px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      text-decoration: none;
-      overflow: hidden;
-    }
-    .event-card--film { border-top: 3px solid var(--type-film); }
-    .event-card--music { border-top: 3px solid var(--type-music); }
-    .event-card--tv { border-top: 3px solid var(--type-tv); }
-    .event-card--theatre { border-top: 3px solid var(--type-theatre); }
-    .event-card img {
-      width: calc(100% + 20px);
-      height: 44px;
-      margin: 0 -10px 6px;
-      object-fit: cover;
-    }
-    .event-card time {
-      display: block;
-      min-width: 0;
-      overflow: hidden;
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 900;
-      line-height: 1.1;
-      text-overflow: ellipsis;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-    .event-card strong { color: var(--ink); }
-    .event-card strong {
-      display: block;
-      min-width: 0;
-      overflow: hidden;
-      margin-top: 3px;
-      font-size: 13px;
-      line-height: 1.05;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .records-grid {
-      display: grid;
-      grid-column: 1 / -1;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      min-height: 0;
-    }
-    .records-grid .award-panel-card { padding: 8px 16px; }
-    .records-grid .award-panel-card h2 {
-      margin-bottom: 5px;
-      font-size: 18px;
-    }
-    .record-list {
-      display: grid;
-      gap: 3px;
-      min-height: 0;
-    }
-    .record-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 86px 28px;
-      align-items: center;
-      gap: 10px;
-      min-height: 18px;
-      padding: 2px 8px;
-      border-radius: 10px;
-      background: var(--type-soft, var(--os-primary-soft));
-      border: 1px solid color-mix(in srgb, var(--type-color, var(--theme)) 28%, var(--os-transparent));
-    }
-    .record-row span,
-    .record-row strong {
-      display: block;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .record-row strong {
-      color: var(--ink);
-      font-size: 11px;
-      line-height: 1.05;
-    }
-    .record-row span {
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 800;
-    }
-    .record-row b {
-      color: var(--ink);
-      font-size: 16px;
-      line-height: 1;
-    }
-    .record-row--film { --type-color: var(--type-film); --type-soft: var(--type-film-soft); }
-    .record-row--music { --type-color: var(--type-music); --type-soft: var(--type-music-soft); }
-    .record-row--theatre { --type-color: var(--type-theatre); --type-soft: var(--type-theatre-soft); }
-    .record-row--tv { --type-color: var(--type-tv); --type-soft: var(--type-tv-soft); }
-    .footer {
-      position: fixed;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      z-index: 10;
-      padding: 8px 16px;
-      color: var(--muted);
-      text-align: center;
-      font-size: 11px;
-    }
-    .footer a { color: inherit; }
-    @media (max-width: 1080px) {
-      .awards-brief { grid-template-columns: .78fr 1.22fr; }
-      .event-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-    @media (max-width: 760px) {
-      /* Release the fixed/overflow-hidden app-shell so the whole page can
-         scroll natively on mobile (otherwise the dashboard panel below the
-         intro gets clipped to a few hundred pixels). */
-      html:has(body.awards-onepage),
-      body.awards-onepage {
-        height: auto !important;
-        min-height: 100% !important;
-        overflow: visible !important;
-      }
-      .awards-shell {
-        position: static;
-        inset: auto;
-        display: block;
-        overflow: visible;
-        padding: 54px 12px 14px;
-      }
-      .awards-brief { grid-template-columns: 1fr; gap: 12px; padding: 12px; }
-      .awards-brief__copy { grid-template-rows: 180px auto auto; align-content: start; }
-      .hero-title { font-size: clamp(58px,19vw,84px); }
-      .footer { display: none; }
-
-      /* Show the dashboard panel on mobile (it was display:none which hid all
-         10 event cards + Season rhythm + Top films/artists from phone users). */
-      .awards-brief__panel {
-        display: grid;
-        overflow: visible;
-        padding: 12px;
-      }
-      .award-dashboard {
-        display: flex;
-        flex-direction: column;
-        grid-template-columns: 1fr;
-        grid-template-rows: none;
-        gap: 12px;
-        overflow: visible;
-      }
-      /* Season rhythm: 12 months fit on 4 cols, taller cells so numbers read */
-      .season-grid { grid-template-columns: 1fr; }
-      .months { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-      .month { min-height: 56px; font-size: 11px; }
-      .month strong { font-size: 20px; }
-      /* Records: stack the two lists (Top films + Top artists) vertically */
-      .records-grid { grid-template-columns: 1fr; }
-      /* Event cards: 2 columns, taller image, larger title, real touch target */
-      .event-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .event-card {
-        grid-template-rows: 90px 14px 18px;
-        padding: 0 12px 10px;
-        min-height: 0;
-      }
-      .event-card img {
-        width: calc(100% + 24px);
-        height: 90px;
-        margin: 0 -12px 8px;
-      }
-      .event-card time { font-size: 11px; }
-      .event-card strong { font-size: 14px; white-space: normal; line-height: 1.15; }
-    }
-  </style>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://one-sliders.com/#organization","name":"Events calendar","url":"https://one-sliders.com/","logo":"https://one-sliders.com/assets/icons/one-sliders-icon.svg"},{"@type":"WebSite","@id":"https://one-sliders.com/#website","url":"https://one-sliders.com/","name":"Events calendar","publisher":{"@id":"https://one-sliders.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://one-sliders.com/content/events/index.html?search={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"WebPage","@id":"https://one-sliders.com/content/categories/culture/awards.html#webpage","url":"https://one-sliders.com/content/categories/culture/awards.html","name":"Culture Awards","description":"Culture Awards: a visual one-screen guide to major culture awards, seasons, ceremonies and linked event pages.","inLanguage":"en","image":"https://one-sliders.com/content/categories/culture/awards/events/img/oscars-hero.png","breadcrumb":{"@id":"https://one-sliders.com/content/categories/culture/awards.html#breadcrumb"},"isPartOf":{"@id":"https://one-sliders.com/#website"},"publisher":{"@id":"https://one-sliders.com/#organization"}},{"@type":"BreadcrumbList","@id":"https://one-sliders.com/content/categories/culture/awards.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://one-sliders.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://one-sliders.com/content/categories/index.html"},{"@type":"ListItem","position":3,"name":"Culture","item":"https://one-sliders.com/content/categories/culture/index.html"},{"@type":"ListItem","position":4,"name":"Culture Awards","item":"https://one-sliders.com/content/categories/culture/awards.html"}]}]}</script>
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://one-sliders.com/#organization","name":"Events calendar","url":"https://one-sliders.com/","logo":"https://one-sliders.com/assets/icons/one-sliders-icon.svg"},{"@type":"WebSite","@id":"https://one-sliders.com/#website","url":"https://one-sliders.com/","name":"Events calendar","publisher":{"@id":"https://one-sliders.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://one-sliders.com/content/events/index.html?search={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"WebPage","@id":"https://one-sliders.com/content/categories/culture/awards.html#webpage","url":"https://one-sliders.com/content/categories/culture/awards.html","name":"Culture Awards | Event dates and guides","description":"Find dates and locations for BET Awards, Emmy Awards and MTV Video Music Awards. Browse the Culture Awards guide for related events.","inLanguage":"en","image":"https://one-sliders.com/content/categories/culture/awards/events/img/oscars-hero.png","breadcrumb":{"@id":"https://one-sliders.com/content/categories/culture/awards.html#breadcrumb"},"isPartOf":{"@id":"https://one-sliders.com/#website"},"publisher":{"@id":"https://one-sliders.com/#organization"}},{"@type":"BreadcrumbList","@id":"https://one-sliders.com/content/categories/culture/awards.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://one-sliders.com/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://one-sliders.com/content/categories/index.html"},{"@type":"ListItem","position":3,"name":"Culture","item":"https://one-sliders.com/content/categories/culture/index.html"},{"@type":"ListItem","position":4,"name":"Culture Awards","item":"https://one-sliders.com/content/categories/culture/awards.html"}]}]}</script>
   <meta name="os-back-href" content="index.html">
   <meta name="os-back-label" content="Culture">
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://one-sliders.com/content/categories/culture/awards.html#collection","url":"https://one-sliders.com/content/categories/culture/awards.html","name":"Culture Awards","description":"Culture Awards brings together ceremonies, winners, nominees, records and awards-week planning across culture.","inLanguage":"en","image":"https://one-sliders.com/content/categories/culture/awards/events/img/oscars-hero.png","isPartOf":{"@id":"https://one-sliders.com/#website"}}]}</script>
-    <script defer src="../../../assets/js/4_topic-dates.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://one-sliders.com/content/categories/culture/awards.html#collection","url":"https://one-sliders.com/content/categories/culture/awards.html","name":"Culture Awards | Event dates and guides","description":"Find dates and locations for BET Awards, Emmy Awards and MTV Video Music Awards. Browse the Culture Awards guide for related events.","inLanguage":"en","image":"https://one-sliders.com/content/categories/culture/awards/events/img/oscars-hero.png","isPartOf":{"@id":"https://one-sliders.com/#website"}}]}</script>
+    
+
+<link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/slider-914d594644c2.css">
+
+
+<script defer src="/assets/js/slider-355ec7988289.js"></script>
+
+
+
 </head>
-<body class="awards-onepage topic-onepage category-page category-page--culture topic-page--awards" data-os-nav-items="home,events,locations,categories,privacy,terms,cookies" data-os-category="culture" data-cat="culture">
-  <nav class="top-menu" aria-label="Category navigation">
-  <a class="os-brand" href="/" aria-label="Home"><img class="os-brand__logo" src="../../../assets/icons/one-sliders-icon.svg" alt="" width="22" height="22" aria-hidden="true"><span class="os-brand__text">OneSliders</span></a>
-    <a class="nav-icon" href="../../events/index.html" title="Events" aria-label="Events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></a>
-    <a class="nav-icon" href="../../locations/index.html" title="World" aria-label="World"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
-    <a class="nav-icon" href="../index.html" title="Categories" aria-label="Categories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></a>
-    <span class="nav-divider"></span>
-      <a class="nav-back" href="index.html" title="Back to Culture" aria-label="Back to Culture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>Culture</span></a>
-      <span class="nav-current-topic" aria-current="page">Awards</span></nav>
+<body data-build="directory" class="event-dashboard" data-os-page-type="topic" data-page-topic="Culture Awards" data-name="Culture Awards" data-event="directory-culture-awards" data-edition="" data-theme="directory">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M5 11H3v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8h-2"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.7z"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M8.5 4H4v4.5M15.5 4H20v4.5M8.5 20H4v-4.5m11.5 4.5H20v-4.5"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M14 5V3H5a2 2 0 0 0-2 2v9h2"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4Q16 3 12 6v15"/></symbol><symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.8c-.8.3-1 .8-1 1.7M12 17v.15" stroke-width="2.1"/></symbol></svg>
 
-  <main class="awards-shell" aria-labelledby="awards-title">
-    <a class="topic-parent-card" href="index.html" aria-label="Open Culture category"><img  srcset="/content/categories/img/categories-topics-mini-200.webp 200w, /content/categories/img/categories-topics-mini-400.webp 400w" sizes="(max-width: 720px) 45vw, 220px" src="/content/categories/img/categories-topics-mini-200.webp" alt="" width="400" height="300" loading="lazy"><span>More Culture</span><strong>Culture category</strong><p>Return to the Culture index for related topic pages.</p></a>
-    <section class="awards-brief" aria-label="Awards one-slide overview">
-      <div class="awards-brief__copy">
-        <div class="awards-hero-image" aria-hidden="true"></div>
-        <div>
-          <h1 class="hero-title" id="awards-title">Culture Awards</h1>
-        </div>
-        <div class="award-left-stack">
-          <div class="award-panel-card">
-            <h2>Event mix</h2>
-            <div class="award-bars" aria-label="Award event categories">
-              <div class="award-bar-row award-bar-row--film"><span>Film</span><i class="bar--40"></i><b>4</b></div>
-              <div class="award-bar-row award-bar-row--music"><span>Music</span><i class="bar--40"></i><b>4</b></div>
-              <div class="award-bar-row award-bar-row--tv"><span>TV</span><i class="bar--10"></i><b>1</b></div>
-              <div class="award-bar-row award-bar-row--theatre"><span>Theatre</span><i class="bar--10"></i><b>1</b></div>
-            </div>
-          </div>
-          <a class="topic-card" href="index.html" aria-label="Open the Culture topic page">
-            <img  srcset="/content/categories/culture/awards/events/img/golden-globe-awards-mini-200.webp 200w, /content/categories/culture/awards/events/img/golden-globe-awards-mini-400.webp 400w" sizes="(max-width: 720px) 45vw, 220px" src="/content/categories/culture/awards/events/img/golden-globe-awards-mini-200.webp" alt="" width="400" height="300" loading="eager">
-            <span>More culture</span>
-            <strong>Culture topic</strong>
-            <p>Festivals, awards and cultural event listings.</p>
-          </a>
-        </div>
+<a class="skip" href="#race-guide">Skip to guide</a>
+<header class="mast">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="OneSliders home">
+      <svg viewBox="0 0 39 34" aria-hidden="true" fill="currentColor">
+        <path d="M16 2h22l-4.3 7.2H11.8Zm-6.5 11.4H31l-4.2 7.2H5.3ZM4.3 24.8h20L20 32H0Z"/>
+      </svg>OneSliders
+    </a>
+    <nav aria-label="Site navigation" id="site-links">
+      <a href="/content/events/index.html"><svg class="icon i-calendar" aria-hidden="true"><use href="#i-calendar"></use></svg> Events</a>
+      <a href="/content/locations/index.html"><svg class="icon i-globe" aria-hidden="true"><use href="#i-globe"></use></svg> Locations</a>
+      <a href="/content/categories/index.html"><svg class="icon i-grid" aria-hidden="true"><use href="#i-grid"></use></svg> Categories</a>
+      <a class="week" href="/content/events/this-week.html"><svg class="icon i-clock" aria-hidden="true"><use href="#i-clock"></use></svg> This week</a>
+    </nav>
+    <div class="tools js">
+      <button id="save" type="button" aria-pressed="false" aria-label="Save Culture Awards"><svg class="icon i-save" aria-hidden="true"><use href="#i-save"></use></svg><span>Save</span></button>
+      <button id="share" type="button" aria-label="Share Culture Awards"><svg class="icon i-share" aria-hidden="true"><use href="#i-share"></use></svg><span>Share</span></button>
+      <button id="menu" type="button" aria-expanded="false" aria-controls="site-links" aria-label="Site navigation"><svg class="icon i-menu" aria-hidden="true"><use href="#i-menu"></use></svg></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <header class="hero event-hero-banner">
+    <img class="hero-img" fetchpriority="high" src="/content/categories/culture/img/awards-hero-1200.webp" srcset="/content/categories/culture/img/awards-hero-400.webp 400w, /content/categories/culture/img/awards-hero-1200.webp 1200w" sizes="(max-width:700px) calc(100vw - 24px), (max-width:960px) 73.32vw, (max-width:1130px) 74.10vw, (max-width:1565px) 71.76vw, 1123px" width="1200" height="630" alt="Culture Awards">
+    <div class="hero-body">
+      <div class="kicker">
+        <a class="topic" href="/content/categories/culture/index.html"><svg class="icon i-grid" aria-hidden="true"><use href="#i-grid"></use></svg> Culture</a>
+        <span class="place">
+          13 events
+        </span>
       </div>
-
-      <div class="awards-brief__panel">
-        <section class="award-dashboard" aria-label="Awards dashboard">
-          <div class="season-grid">
-            <div class="award-panel-card">
-              <h2>Season rhythm</h2>
-              <div class="months" aria-label="Award season density">
-                <div class="month">Jan<strong>1</strong></div>
-                <div class="month is-hot">Feb<strong>4</strong></div>
-                <div class="month">Mar<strong>1</strong></div>
-                <div class="month">Apr<strong>0</strong></div>
-                <div class="month">May<strong>0</strong></div>
-                <div class="month is-hot">Jun<strong>2</strong></div>
-                <div class="month">Jul<strong>0</strong></div>
-                <div class="month">Aug<strong>0</strong></div>
-                <div class="month is-hot">Sep<strong>2</strong></div>
-                <div class="month">Oct<strong>0</strong></div>
-                <div class="month">Nov<strong>0</strong></div>
-                <div class="month">Dec<strong>0</strong></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="records-grid">
-            <div class="award-panel-card">
-              <h2>Top films</h2>
-              <div class="record-list" aria-label="Films with most Oscars">
-                <div class="record-row record-row--film"><strong>Ben-Hur</strong><span>Oscars</span><b>11</b></div>
-                <div class="record-row record-row--film"><strong>Titanic</strong><span>Oscars</span><b>11</b></div>
-                <div class="record-row record-row--film"><strong>The Lord of the Rings: The Return of the King</strong><span>Oscars</span><b>11</b></div>
-                <div class="record-row record-row--film"><strong>West Side Story</strong><span>Oscars</span><b>10</b></div>
-              </div>
-            </div>
-            <div class="award-panel-card">
-              <h2>Top artists</h2>
-              <div class="record-list" aria-label="Artists and people with major award records">
-                <div class="record-row record-row--music"><strong>Beyonce</strong><span>Grammys</span><b>35</b></div>
-                <div class="record-row record-row--music"><strong>Georg Solti</strong><span>Grammys</span><b>31</b></div>
-                <div class="record-row record-row--music"><strong>Quincy Jones</strong><span>Grammys</span><b>28</b></div>
-                <div class="record-row record-row--music"><strong>Alison Krauss</strong><span>Grammys</span><b>27</b></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="event-grid" aria-label="Featured award events">
-            <a class="event-card event-card--music" data-start="2026-06-28" data-end="2026-06-28" data-date-status="confirmed" data-official-date="true" data-next-edition="2027 date TBC" href="/content/categories/culture/awards/events/bet-awards.html"><img  srcset="/content/categories/culture/awards/events/img/bet-awards-mini-200.webp 200w, /content/categories/culture/awards/events/img/bet-awards-mini-400.webp 400w" sizes="(max-width: 720px) 45vw, 220px" src="/content/categories/culture/awards/events/img/bet-awards-mini-200.webp" alt="BET Awards thumbnail" loading="lazy" width="400" height="300"><time>28 Jun 2026</time><strong>BET Awards</strong></a> <a class="event-card event-card--tv" data-start="2026-09-14" data-end="2026-09-14" data-date-status="confirmed" data-official-date="true" data-next-edition="2027 date TBC" href="/content/categories/culture/awards/events/emmy-awards.html"><img  srcset="/content/categories/culture/awards/events/img/emmy-awards-mini-200.webp 200w, /content/categories/culture/awards/events/img/emmy-awards-mini-400.webp 400w" sizes="(max-width: 720px) 45vw, 220px" src="/content/categories/culture/awards/events/img/emmy-awards-mini-200.webp" alt="Emmy Awards thumbnail" loading="lazy" width="400" height="300"><time>14 Sep 2026</time><strong>Emmy Awards</strong></a> <a class="event-card event-card--music" data-start="2026-09-29" data-end="2026-09-29" data-date-status="confirmed" data-official-date="true" data-next-edition="2027 date TBC" href="/content/categories/culture/awards/events/mtv-video-music-awards.html"><img  srcset="/content/categories/culture/awards/events/img/mtv-video-music-awards-mini-200.webp 200w, /content/categories/culture/awards/events/img/mtv-video-music-awards-mini-400.webp 400w" sizes="(max-width: 720px) 45vw, 220px" src="/content/categories/culture/awards/events/img/mtv-video-music-awards-mini-200.webp" alt="MTV Video Music Awards thumbnail" loading="lazy" width="400" height="300"><time>29 Sep 2026</time><strong>MTV Video Music Awards</strong></a> <a class="event-card event-card--music" data-start="2026-12-10" data-end="2026-12-10" href="/content/categories/culture/awards/events/nobel-peace-prize-ceremony.html"><img srcset="/content/categories/culture/awards/events/img/nobel-peace-prize-ceremony-mini-200.webp 200w, /content/categories/culture/awards/events/img/nobel-peace-prize-ceremony-mini-400.webp 400w" sizes="(max-width: 720px) 45vw, 220px" src="/content/categories/culture/awards/events/img/nobel-peace-prize-ceremony-mini-200.webp" alt="Nobel Peace Prize Ceremony thumbnail" loading="lazy" width="400" height="300"><time>10 Dec 2026</time><strong>Nobel Peace Prize Ceremony</strong></a> <a class="event-card event-card--theatre" data-start="2026-12-10" data-end="2026-12-10" data-date-status="confirmed" data-official-date="true" data-next-edition="10 Dec 2027" href="/content/categories/technology/awards/events/nobel-prize.html"><img src="/content/categories/technology/awards/events/img/nobel-prize-mini-200.webp" alt="Nobel Prize thumbnail" loading="lazy" width="400" height="300"><time>10 Dec 2026</time><strong>Nobel Prize</strong></a> <a class="event-card event-card--film" data-start="2027-01-10" data-end="2027-01-10" data-date-status="confirmed" data-official-date="true" data-next-edition="9 Jan 2028 expected" href="/content/categories/culture/awards/events/golden-globe-awards.html"><img  srcset="/content/categories/culture/awards/events/img/golden-globe-awards-mini-200.webp 200w, /content/categories/culture/awards/events/img/golden-globe-awards-mini-400.webp 400w" sizes="(max-width: 720px) 45vw, 220px" src="/content/categories/culture/awards/events/img/golden-globe-awards-mini-200.webp" alt="Golden Globe Awards thumbnail" loading="lazy" width="400" height="300"><time>10 Jan 2027</time><strong>Golden Globe Awards</strong></a> <a class="event-card event-card--music" data-start="2027-02-07" data-end="2027-02-07" data-date-status="confirmed" data-official-date="true" data-next-edition="2028 date TBC" href="/content/categories/culture/awards/events/grammy-awards.html"><img  srcset="/content/categories/culture/awards/events/img/grammy-awards-mini-200.webp 200w, /content/categories/culture/awards/events/img/grammy-awards-mini-400.webp 400w" sizes="(max-width: 720px) 45vw, 220px" src="/content/categories/culture/awards/events/img/grammy-awards-mini-200.webp" alt="Grammy Awards thumbnail" loading="lazy" width="400" height="300"><time>7 Feb 2027</time><strong>Grammy Awards</strong></a> <a class="event-card event-card--film" data-start="2027-02-21" data-end="2027-02-21" data-date-status="estimated" data-official-date="false" data-next-edition="2028 date TBC" href="/content/categories/culture/awards/events/bafta-film-awards.html"><img  srcset="/content/categories/culture/awards/events/img/bafta-film-awards-mini-200.webp 200w, /content/categories/culture/awards/events/img/bafta-film-awards-mini-400.webp 400w" sizes="(max-width: 720px) 45vw, 220px" src="/content/categories/culture/awards/events/img/bafta-film-awards-mini-200.webp" alt="BAFTA Film Awards thumbnail" loading="lazy" width="400" height="300"><time>21 Feb 2027 expected</time><strong>BAFTA Film Awards</strong></a> <a class="event-card event-card--film" data-start="2027-02-25" data-end="2027-02-25" data-date-status="confirmed" data-official-date="true" data-next-edition="2028 date TBC" href="/content/categories/culture/awards/events/cesar-awards.html"><img  srcset="/content/categories/culture/awards/events/img/cesar-awards-mini-200.webp 200w, /content/categories/culture/awards/events/img/cesar-awards-mini-400.webp 400w" sizes="(max-width: 720px) 45vw, 220px" src="/content/categories/culture/awards/events/img/cesar-awards-mini-200.webp" alt="Cesar Awards thumbnail" loading="lazy" width="400" height="300"><time>25 Feb 2027</time><strong>Cesar Awards</strong></a> <a class="event-card event-card--music" data-start="2027-02-28" data-end="2027-02-28" data-date-status="estimated" data-official-date="false" data-next-edition="2028 date TBC" href="/content/categories/culture/awards/events/brit-awards.html"><img  srcset="/content/categories/culture/awards/events/img/brit-awards-mini-200.webp 200w, /content/categories/culture/awards/events/img/brit-awards-mini-400.webp 400w" sizes="(max-width: 720px) 45vw, 220px" src="/content/categories/culture/awards/events/img/brit-awards-mini-200.webp" alt="Brit Awards thumbnail" loading="lazy" width="400" height="300"><time>28 Feb 2027 expected</time><strong>Brit Awards</strong></a> <a class="event-card event-card--film" data-start="2027-03-14" data-end="2027-03-14" data-date-status="confirmed" data-official-date="true" data-next-edition="5 Mar 2028" href="/content/categories/culture/awards/events/oscars.html"><img  srcset="/content/categories/culture/awards/events/img/oscars-mini-200.webp 200w, /content/categories/culture/awards/events/img/oscars-mini-400.webp 400w" sizes="(max-width: 720px) 45vw, 220px" src="/content/categories/culture/awards/events/img/oscars-mini-200.webp" alt="Oscars thumbnail" loading="lazy" width="400" height="300"><time>14 Mar 2027</time><strong>Oscars</strong></a> <a class="event-card event-card--theatre" data-start="2027-06-13" data-end="2027-06-13" data-date-status="estimated" data-official-date="false" data-next-edition="2028 date TBC" href="/content/categories/culture/awards/events/tony-awards.html"><img  srcset="/content/categories/culture/awards/events/img/tony-awards-mini-200.webp 200w, /content/categories/culture/awards/events/img/tony-awards-mini-400.webp 400w" sizes="(max-width: 720px) 45vw, 220px" src="/content/categories/culture/awards/events/img/tony-awards-mini-200.webp" alt="Tony Awards thumbnail" loading="lazy" width="400" height="300"><time>13 Jun 2027 expected</time><strong>Tony Awards</strong></a>
-          </div>
-        </section>
+      <h1 class="dir-mid">Culture Awards</h1>
+      <div class="meta">Awards brings together ceremonies, winners, nominees, records and awards-week planning…</div>
+      <div class="actions ">
+        <a href="#browse" class="hero-cta" data-finder><svg class="icon i-search" aria-hidden="true"><use href="#i-search"></use></svg> Find events</a><a href="#guide-text" class="add"><svg class="icon i-book" aria-hidden="true"><use href="#i-book"></use></svg> Full guide</a>
+        
       </div>
-    </section>
-  </main>
-  <footer class="footer">&copy; 2026 <a href="https://3dfractal.no/">3D Fractal</a>.</footer>
+    </div>
+    <button class="zoom js" aria-label="Enlarge Culture Awards photo" type="button"><svg class="icon i-expand" aria-hidden="true"><use href="#i-expand"></use></svg></button>
+  </header>
+  <div class="guide" id="race-guide">
+    <nav class="event-tablist" aria-label="Culture Awards guide">
+      <a id="tab-overview" href="#overview" aria-current="location"><svg class="icon i-layers" aria-hidden="true"><use href="#i-layers"></use></svg> Overview</a>
+<a id="tab-browse" href="#browse"><svg class="icon i-calendar" aria-hidden="true"><use href="#i-calendar"></use></svg> Events</a>
+<a id="tab-related" href="#related"><svg class="icon i-grid" aria-hidden="true"><use href="#i-grid"></use></svg> Related</a>
+    </nav>
+    <div class="slider js">
+      <span class="counter" aria-live="polite"><b>01</b> / 03</span>
+      <button type="button" aria-label="Previous section" data-step="-1"><svg class="icon i-back" aria-hidden="true"><use href="#i-back"></use></svg></button>
+      <button type="button" aria-label="Next section" data-step="1"><svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></button>
+    </div>
+  </div>
+  <div class="layout">
+    <div class="event-tab-panels">
+      <section class="event-tab-panel os-slide" id="overview" aria-labelledby="tab-overview"><h2 class="sr">Culture Awards Overview</h2><article class="card answer"><h3><svg class="icon i-book" aria-hidden="true"><use href="#i-book"></use></svg> BET Awards</h3>
+      <div class="answer-art"><img src="/content/categories/culture/awards/events/img/bet-awards-hero-400.webp" width="120" height="75" alt="" loading="lazy" decoding="async"></div>
+      <p>BET Awards · 28 Jun 2026</p><details class="dir-read jump-to" data-title="Culture Awards guide"><summary>Read full guide <svg class="icon i-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></summary><div class="detail"><div class="dir-copy" id="guide-text">
+<a aria-label="Open Culture category" class="topic-parent-card" href="index.html"><img alt="" height="300" loading="lazy" sizes="(max-width: 720px) 45vw, 220px" src="/content/categories/img/categories-topics-mini-200.webp" width="400" decoding="async"><span>More Culture</span><strong>Culture category</strong><p>Return to the Culture index for related topic pages.</p></a>
+<section aria-label="Awards one-slide overview" class="awards-brief">
+<div class="awards-brief__copy">
+<div class="awards-hero-image"></div>
+<div>
+<h3 class="hero-title" id="awards-title">Culture Awards</h3>
+</div>
+<div class="award-left-stack">
+<div class="award-panel-card">
+<h2>Event mix</h2>
+<div aria-label="Award event categories" class="award-bars">
+<div class="award-bar-row award-bar-row--film"><span>Film</span><i class="bar--40"></i><b>4</b></div>
+<div class="award-bar-row award-bar-row--music"><span>Music</span><i class="bar--40"></i><b>4</b></div>
+<div class="award-bar-row award-bar-row--tv"><span>TV</span><i class="bar--10"></i><b>1</b></div>
+<div class="award-bar-row award-bar-row--theatre"><span>Theatre</span><i class="bar--10"></i><b>1</b></div>
+</div>
+</div>
+<a aria-label="Open the Culture topic page" class="topic-card" href="index.html">
+<img alt="" height="300" loading="lazy" sizes="(max-width: 720px) 45vw, 220px" src="/content/categories/culture/awards/events/img/golden-globe-awards-mini-200.webp" width="400" decoding="async">
+<span>More culture</span>
+<strong>Culture topic</strong>
+<p>Festivals, awards and cultural event listings.</p>
+</a>
+</div>
+</div>
+<div class="awards-brief__panel">
+<section aria-label="Awards dashboard" class="award-dashboard">
+<div class="season-grid">
+<div class="award-panel-card">
+<h2 id="guide-part-1">Season rhythm</h2>
+<div aria-label="Award season density" class="months">
+<div class="month">Jan<strong>1</strong></div>
+<div class="month is-hot">Feb<strong>4</strong></div>
+<div class="month">Mar<strong>1</strong></div>
+<div class="month">Apr<strong>0</strong></div>
+<div class="month">May<strong>0</strong></div>
+<div class="month is-hot">Jun<strong>2</strong></div>
+<div class="month">Jul<strong>0</strong></div>
+<div class="month">Aug<strong>0</strong></div>
+<div class="month is-hot">Sep<strong>2</strong></div>
+<div class="month">Oct<strong>0</strong></div>
+<div class="month">Nov<strong>0</strong></div>
+<div class="month">Dec<strong>0</strong></div>
+</div>
+</div>
+</div>
+<div class="records-grid">
+<div class="award-panel-card">
+<h2 id="guide-part-2">Top films</h2>
+<div aria-label="Films with most Oscars" class="record-list">
+<div class="record-row record-row--film"><strong>Ben-Hur</strong><span>Oscars</span><b>11</b></div>
+<div class="record-row record-row--film"><strong>Titanic</strong><span>Oscars</span><b>11</b></div>
+<div class="record-row record-row--film"><strong>The Lord of the Rings: The Return of the King</strong><span>Oscars</span><b>11</b></div>
+<div class="record-row record-row--film"><strong>West Side Story</strong><span>Oscars</span><b>10</b></div>
+</div>
+</div>
+<div class="award-panel-card">
+<h2 id="guide-part-3">Top artists</h2>
+<div aria-label="Artists and people with major award records" class="record-list">
+<div class="record-row record-row--music"><strong>Beyonce</strong><span>Grammys</span><b>35</b></div>
+<div class="record-row record-row--music"><strong>Georg Solti</strong><span>Grammys</span><b>31</b></div>
+<div class="record-row record-row--music"><strong>Quincy Jones</strong><span>Grammys</span><b>28</b></div>
+<div class="record-row record-row--music"><strong>Alison Krauss</strong><span>Grammys</span><b>27</b></div>
+</div>
+</div>
+</div>
+<div aria-label="Featured award events" class="event-grid">
+<a class="event-card event-card--music" data-date-status="confirmed" data-end="2026-06-28" data-next-edition="2027 date TBC" data-official-date="true" data-start="2026-06-28" href="/content/categories/culture/awards/events/bet-awards.html"><img alt="BET Awards thumbnail" height="300" loading="lazy" sizes="(max-width: 720px) 45vw, 220px" src="/content/categories/culture/awards/events/img/bet-awards-mini-200.webp" width="400" decoding="async"><time>28 Jun 2026</time><strong>BET Awards</strong></a> <a class="event-card event-card--tv" data-date-status="confirmed" data-end="2026-09-14" data-next-edition="2027 date TBC" data-official-date="true" data-start="2026-09-14" href="/content/categories/culture/awards/events/emmy-awards.html"><img alt="Emmy Awards thumbnail" height="300" loading="lazy" sizes="(max-width: 720px) 45vw, 220px" src="/content/categories/culture/awards/events/img/emmy-awards-mini-200.webp" width="400" decoding="async"><time>14 Sep 2026</time><strong>Emmy Awards</strong></a> <a class="event-card event-card--music" data-date-status="confirmed" data-end="2026-09-29" data-next-edition="2027 date TBC" data-official-date="true" data-start="2026-09-29" href="/content/categories/culture/awards/events/mtv-video-music-awards.html"><img alt="MTV Video Music Awards thumbnail" height="300" loading="lazy" sizes="(max-width: 720px) 45vw, 220px" src="/content/categories/culture/awards/events/img/mtv-video-music-awards-mini-200.webp" width="400" decoding="async"><time>29 Sep 2026</time><strong>MTV Video Music Awards</strong></a> <a class="event-card event-card--music" data-end="2026-12-10" data-start="2026-12-10" href="/content/categories/culture/awards/events/nobel-peace-prize-ceremony.html"><img alt="Nobel Peace Prize Ceremony thumbnail" height="300" loading="lazy" sizes="(max-width: 720px) 45vw, 220px" src="/content/categories/culture/awards/events/img/nobel-peace-prize-ceremony-mini-200.webp" width="400" decoding="async"><time>10 Dec 2026</time><strong>Nobel Peace Prize Ceremony</strong></a> <a class="event-card event-card--theatre" data-date-status="confirmed" data-end="2026-12-10" data-next-edition="10 Dec 2027" data-official-date="true" data-start="2026-12-10" href="/content/categories/technology/awards/events/nobel-prize.html"><img alt="Nobel Prize thumbnail" height="300" loading="lazy" src="/content/categories/technology/awards/events/img/nobel-prize-mini-200.webp" width="400" decoding="async"><time>10 Dec 2026</time><strong>Nobel Prize</strong></a> <a class="event-card event-card--film" data-date-status="confirmed" data-end="2027-01-10" data-next-edition="9 Jan 2028 expected" data-official-date="true" data-start="2027-01-10" href="/content/categories/culture/awards/events/golden-globe-awards.html"><img alt="Golden Globe Awards thumbnail" height="300" loading="lazy" sizes="(max-width: 720px) 45vw, 220px" src="/content/categories/culture/awards/events/img/golden-globe-awards-mini-200.webp" width="400" decoding="async"><time>10 Jan 2027</time><strong>Golden Globe Awards</strong></a> <a class="event-card event-card--music" data-date-status="confirmed" data-end="2027-02-07" data-next-edition="2028 date TBC" data-official-date="true" data-start="2027-02-07" href="/content/categories/culture/awards/events/grammy-awards.html"><img alt="Grammy Awards thumbnail" height="300" loading="lazy" sizes="(max-width: 720px) 45vw, 220px" src="/content/categories/culture/awards/events/img/grammy-awards-mini-200.webp" width="400" decoding="async"><time>7 Feb 2027</time><strong>Grammy Awards</strong></a> <a class="event-card event-card--film" data-date-status="estimated" data-end="2027-02-21" data-next-edition="2028 date TBC" data-official-date="false" data-start="2027-02-21" href="/content/categories/culture/awards/events/bafta-film-awards.html"><img alt="BAFTA Film Awards thumbnail" height="300" loading="lazy" sizes="(max-width: 720px) 45vw, 220px" src="/content/categories/culture/awards/events/img/bafta-film-awards-mini-200.webp" width="400" decoding="async"><time>21 Feb 2027 expected</time><strong>BAFTA Film Awards</strong></a> <a class="event-card event-card--film" data-date-status="confirmed" data-end="2027-02-25" data-next-edition="2028 date TBC" data-official-date="true" data-start="2027-02-25" href="/content/categories/culture/awards/events/cesar-awards.html"><img alt="Cesar Awards thumbnail" height="300" loading="lazy" sizes="(max-width: 720px) 45vw, 220px" src="/content/categories/culture/awards/events/img/cesar-awards-mini-200.webp" width="400" decoding="async"><time>25 Feb 2027</time><strong>Cesar Awards</strong></a> <a class="event-card event-card--music" data-date-status="estimated" data-end="2027-02-28" data-next-edition="2028 date TBC" data-official-date="false" data-start="2027-02-28" href="/content/categories/culture/awards/events/brit-awards.html"><img alt="Brit Awards thumbnail" height="300" loading="lazy" sizes="(max-width: 720px) 45vw, 220px" src="/content/categories/culture/awards/events/img/brit-awards-mini-200.webp" width="400" decoding="async"><time>28 Feb 2027 expected</time><strong>Brit Awards</strong></a> <a class="event-card event-card--film" data-date-status="confirmed" data-end="2027-03-14" data-next-edition="5 Mar 2028" data-official-date="true" data-start="2027-03-14" href="/content/categories/culture/awards/events/oscars.html"><img alt="Oscars thumbnail" height="300" loading="lazy" sizes="(max-width: 720px) 45vw, 220px" src="/content/categories/culture/awards/events/img/oscars-mini-200.webp" width="400" decoding="async"><time>14 Mar 2027</time><strong>Oscars</strong></a> <a class="event-card event-card--theatre" data-date-status="estimated" data-end="2027-06-13" data-next-edition="2028 date TBC" data-official-date="false" data-start="2027-06-13" href="/content/categories/culture/awards/events/tony-awards.html"><img alt="Tony Awards thumbnail" height="300" loading="lazy" sizes="(max-width: 720px) 45vw, 220px" src="/content/categories/culture/awards/events/img/tony-awards-mini-200.webp" width="400" decoding="async"><time>13 Jun 2027 expected</time><strong>Tony Awards</strong></a>
+</div>
+</section>
+</div>
+</section>
+</div></div></details></article><article class="card questions"><h3><svg class="icon i-question" aria-hidden="true"><use href="#i-question"></use></svg> In this guide</h3><a class="dir-jump" href="#guide-part-1">Season rhythm <svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a><a class="dir-jump" href="#guide-part-2">Top films <svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a><a class="dir-jump" href="#guide-part-3">Top artists <svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a></article></section>
+<section class="event-tab-panel os-slide" id="browse" aria-labelledby="tab-browse"><h2 class="sr">Culture Awards Events</h2><article class="card directory dir-list">
+      <div class="heading"><h3><svg class="icon i-calendar" aria-hidden="true"><use href="#i-calendar"></use></svg> Explore events</h3><span class="km">13</span></div>
+      <div class="entries"><a class="entry" data-topic="BET Awards" data-key="bet-awards" href="/content/categories/culture/awards/events/bet-awards.html"><img src="/content/categories/culture/awards/events/img/bet-awards-hero-400.webp" width="120" height="75" alt="" loading="lazy" decoding="async"><span><b>BET Awards</b><small>28 Jun 2026</small></span><svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a><a class="entry" data-topic="Emmy Awards" data-key="emmy-awards" href="/content/categories/culture/awards/events/emmy-awards.html"><img src="/content/categories/culture/awards/events/img/emmy-awards-hero-400.webp" width="120" height="75" alt="" loading="lazy" decoding="async"><span><b>Emmy Awards</b><small>14 Sep 2026</small></span><svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a><a class="entry" data-topic="MTV Video Music Awards" data-key="mtv-video-music-awards" href="/content/categories/culture/awards/events/mtv-video-music-awards.html"><img src="/content/categories/culture/awards/events/img/mtv-video-music-awards-hero-400.webp" width="120" height="75" alt="" loading="lazy" decoding="async"><span><b>MTV Video Music Awards</b><small>29 Sep 2026</small></span><svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a><a class="entry" data-topic="Nobel Peace Prize Ceremony" data-key="nobel-peace-prize-ceremony" href="/content/categories/culture/awards/events/nobel-peace-prize-ceremony.html"><img src="/content/categories/culture/awards/events/img/nobel-peace-prize-ceremony-hero-400.webp" width="120" height="75" alt="" loading="lazy" decoding="async"><span><b>Nobel Peace Prize Ceremony</b><small>10 Dec 2026</small></span><svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a><a class="entry" data-topic="Nobel Prize" data-key="nobel-prize" href="/content/categories/technology/awards/events/nobel-prize.html"><img src="/content/categories/technology/awards/events/img/nobel-prize-hero-400.webp" width="120" height="75" alt="" loading="lazy" decoding="async"><span><b>Nobel Prize</b><small>10 Dec 2026</small></span><svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a><a class="entry" data-topic="Golden Globe Awards" data-key="golden-globe-awards" href="/content/categories/culture/awards/events/golden-globe-awards.html"><img src="/content/categories/culture/awards/events/img/golden-globe-awards-hero-400.webp" width="120" height="75" alt="" loading="lazy" decoding="async"><span><b>Golden Globe Awards</b><small>10 Jan 2027</small></span><svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a><a class="entry" data-topic="Grammy Awards" data-key="grammy-awards" href="/content/categories/culture/awards/events/grammy-awards.html"><img src="/content/categories/culture/awards/events/img/grammy-awards-hero-400.webp" width="120" height="75" alt="" loading="lazy" decoding="async"><span><b>Grammy Awards</b><small>7 Feb 2027</small></span><svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a><a class="entry" data-topic="BAFTA Film Awards" data-key="bafta-film-awards" href="/content/categories/culture/awards/events/bafta-film-awards.html"><img src="/content/categories/culture/awards/events/img/bafta-film-awards-hero-400.webp" width="120" height="75" alt="" loading="lazy" decoding="async"><span><b>BAFTA Film Awards</b><small>21 Feb 2027 expected</small></span><svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a><a class="entry" data-topic="Cesar Awards" data-key="cesar-awards" href="/content/categories/culture/awards/events/cesar-awards.html"><img src="/content/categories/culture/awards/events/img/cesar-awards-hero-400.webp" width="120" height="75" alt="" loading="lazy" decoding="async"><span><b>Cesar Awards</b><small>25 Feb 2027</small></span><svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a><a class="entry" data-topic="Brit Awards" data-key="brit-awards" href="/content/categories/culture/awards/events/brit-awards.html"><img src="/content/categories/culture/awards/events/img/brit-awards-hero-400.webp" width="120" height="75" alt="" loading="lazy" decoding="async"><span><b>Brit Awards</b><small>28 Feb 2027 expected</small></span><svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a><a class="entry" data-topic="Oscars" data-key="oscars" href="/content/categories/culture/awards/events/oscars.html"><img src="/content/categories/culture/awards/events/img/oscars-hero-400.webp" width="120" height="75" alt="" loading="lazy" decoding="async"><span><b>Oscars</b><small>14 Mar 2027</small></span><svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a><a class="entry" data-topic="Tony Awards" data-key="tony-awards" href="/content/categories/culture/awards/events/tony-awards.html"><img src="/content/categories/culture/awards/events/img/tony-awards-hero-400.webp" width="120" height="75" alt="" loading="lazy" decoding="async"><span><b>Tony Awards</b><small>13 Jun 2027 expected</small></span><svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a><a class="entry" data-topic="Nobel Prize 2026" data-key="nobel-prize" href="/content/categories/culture/awards/events/nobel-prize.html"><img src="/content/categories/culture/awards/events/img/nobel-prize-hero-400.webp" width="120" height="75" alt="" loading="lazy" decoding="async"><span><b>Nobel Prize 2026</b></span><svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a></div>
+    </article></section>
+<section class="event-tab-panel os-slide" id="related" aria-labelledby="tab-related"><h2 class="sr">Culture Awards Related</h2><article class="card directory dir-list">
+      <div class="heading"><h3><svg class="icon i-grid" aria-hidden="true"><use href="#i-grid"></use></svg> Related topics</h3><span class="km">14</span></div>
+      <div class="entries"><a class="entry" data-related="Culture topic" data-key="culture" href="/content/categories/culture/index.html"><img src="/content/categories/culture/img/culture-hero-400.webp" width="120" height="75" alt="" loading="lazy" decoding="async"><span><b>Culture topic</b><small>Festivals, awards and cultural event listings.</small></span><svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a><a class="entry" data-related="Art" data-key="art" href="/content/categories/culture/art.html"><img src="/content/categories/culture/img/art-hero-400.webp" width="120" height="75" alt="" loading="lazy" decoding="async"><span><b>Art</b></span><svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a><a class="entry" data-related="Carnival" data-key="carnival" href="/content/categories/culture/carnival.html"><img src="/content/categories/culture/img/carnival-hero-400.webp" width="120" height="75" alt="" loading="lazy" decoding="async"><span><b>Carnival</b></span><svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a><a class="entry" data-related="Fashion" data-key="fashion" href="/content/categories/culture/fashion.html"><img src="/content/categories/culture/img/fashion-hero-400.webp" width="120" height="75" alt="" loading="lazy" decoding="async"><span><b>Fashion</b></span><svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a><a class="entry" data-related="Film" data-key="film" href="/content/categories/culture/film.html"><img src="/content/categories/culture/img/film-hero-400.webp" width="120" height="75" alt="" loading="lazy" decoding="async"><span><b>Film</b></span><svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a><a class="entry" data-related="Food and drink" data-key="food-drink" href="/content/categories/culture/food-drink.html"><img src="/content/categories/culture/img/food-drink-hero-400.webp" width="120" height="75" alt="" loading="lazy" decoding="async"><span><b>Food and drink</b></span><svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a><a class="entry" data-related="Gaming Culture" data-key="gaming" href="/content/categories/culture/gaming.html"><img src="/content/categories/culture/img/gaming-hero-400.webp" width="120" height="75" alt="" loading="lazy" decoding="async"><span><b>Gaming Culture</b></span><svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a><a class="entry" data-related="National day" data-key="national-day" href="/content/categories/culture/national-day.html"><img src="/content/categories/culture/img/national-day-hero-400.webp" width="120" height="75" alt="" loading="lazy" decoding="async"><span><b>National day</b></span><svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a><a class="entry" data-related="Pop Culture" data-key="pop-culture" href="/content/categories/culture/pop-culture.html"><img src="/content/categories/culture/img/pop-culture-hero-400.webp" width="120" height="75" alt="" loading="lazy" decoding="async"><span><b>Pop Culture</b></span><svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a><a class="entry" data-related="Religion" data-key="religion" href="/content/categories/culture/religion.html"><img src="/content/categories/culture/img/religion-hero-400.webp" width="120" height="75" alt="" loading="lazy" decoding="async"><span><b>Religion</b></span><svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a><a class="entry" data-related="Tech Conferences &amp; Trade Shows" data-key="tech-events" href="/content/categories/culture/tech-events.html"><img src="/content/categories/culture/img/tech-events-hero-400.webp" width="120" height="75" alt="" loading="lazy" decoding="async"><span><b>Tech Conferences &amp; Trade Shows</b></span><svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a><a class="entry" data-related="Tradition" data-key="tradition" href="/content/categories/culture/tradition.html"><img src="/content/categories/culture/img/tradition-hero-400.webp" width="120" height="75" alt="" loading="lazy" decoding="async"><span><b>Tradition</b></span><svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a><a class="entry" data-related="Wildlife" data-key="wildlife" href="/content/categories/culture/wildlife.html"><img src="/content/categories/culture/img/wildlife-hero-400.webp" width="120" height="75" alt="" loading="lazy" decoding="async"><span><b>Wildlife</b></span><svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a><a class="entry" data-related="Winter" data-key="winter" href="/content/categories/culture/winter.html"><img src="/content/categories/culture/img/winter-hero-400.webp" width="120" height="75" alt="" loading="lazy" decoding="async"><span><b>Winter</b></span><svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a></div>
+    </article></section>
+    </div>
+<aside class="card guides dir-guides" aria-label="Event guides">
+      <div class="heading"><h2><svg class="icon i-layers" aria-hidden="true"><use href="#i-layers"></use></svg> Event guides</h2><a class="jump-to" href="#browse">All <svg class="icon i-arrow" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div><a class="guide-link" href="/content/categories/culture/awards/events/bet-awards.html"><img src="/content/categories/culture/awards/events/img/bet-awards-hero-400.webp" width="120" height="75" alt="" loading="lazy" decoding="async"><span><b>BET Awards</b><small>28 Jun 2026</small></span><svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a><a class="guide-link" href="/content/categories/culture/awards/events/emmy-awards.html"><img src="/content/categories/culture/awards/events/img/emmy-awards-hero-400.webp" width="120" height="75" alt="" loading="lazy" decoding="async"><span><b>Emmy Awards</b><small>14 Sep 2026</small></span><svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a><a class="guide-link" href="/content/categories/culture/awards/events/mtv-video-music-awards.html"><img src="/content/categories/culture/awards/events/img/mtv-video-music-awards-hero-400.webp" width="120" height="75" alt="" loading="lazy" decoding="async"><span><b>MTV Video Music Awards</b><small>29 Sep 2026</small></span><svg class="icon i-next" aria-hidden="true"><use href="#i-next"></use></svg></a></aside>
+  </div>
+</main>
+<footer class="wrap">
+  <span>© 2026 OneSliders</span>
+  <nav aria-label="More links">
+    <a href="/content/events/this-week.html">This week</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="/terms.html">Terms</a>
+    <a href="mailto:hello@one-sliders.com">Contact</a>
+  </nav>
+  <span>Content and images on OneSliders are wholly or partly AI-generated.</span>
+</footer>
+<dialog id="reader" aria-labelledby="reader-title">
+  <header><h2 id="reader-title"></h2><button type="button" data-close aria-label="Close details"><svg class="icon i-close" aria-hidden="true"><use href="#i-close"></use></svg></button></header>
+  <div id="reader-body"></div>
+</dialog>
+<dialog id="finder" aria-labelledby="finder-title">
+      <header><h2 id="finder-title">Find events</h2><button type="button" data-close aria-label="Close search"><svg class="icon i-close" aria-hidden="true"><use href="#i-close"></use></svg></button></header>
+      <div class="query"><label><svg class="icon i-search" aria-hidden="true"><use href="#i-search"></use></svg><input type="search" autofocus autocomplete="off" aria-label="Find events" placeholder="Type a name or keyword"></label>
+      <p role="status"></p></div><div class="results"></div></dialog>
+<dialog id="share-box" aria-labelledby="share-title">
+  <header><h2 id="share-title">Share Culture Awards</h2><button type="button" data-close aria-label="Close sharing"><svg class="icon i-close" aria-hidden="true"><use href="#i-close"></use></svg></button></header>
+  <div class="share-body"><input readonly aria-label="Page link"><button type="button" class="primary"><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"></use></svg> Copy link</button><p role="status"></p></div>
+</dialog>
+<div id="status" role="status"></div>
 </body>
 </html>
+

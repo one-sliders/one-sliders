@@ -1,0 +1,167 @@
+/* Calendar, layout catalogue, recipe list and error page retain their own controls. */
+@font-face{font-family:Inter;src:url(../fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Anton;src:url(../fonts/anton-latin-400-normal.woff2) format("woff2");font-display:swap}
+
+body[data-utility] {
+  --os-bg:#f4f6fa; --os-surface:#fff; --os-line:#dde4ee; --os-soft:#eaf1ff;
+  --os-ink:#101d36; --os-primary:var(--os-ink); --os-muted:#53637b; --os-accent:#1255e7;
+  --ink:var(--os-ink); --paper:var(--os-bg); --line:var(--os-line); --muted:var(--os-muted);
+  --navy:var(--os-primary); --accent:var(--os-accent); --lime:#d3ff42;
+  --os-chrome-bg:var(--os-surface); --os-chrome-ink:var(--os-ink); --os-chrome-muted:var(--os-muted);
+  --os-font-system:Inter,Arial,sans-serif; --os-font-sans:var(--os-font-system);
+  --u-width:min(92%,1440px); --u-gap:clamp(12px,2svh,20px);
+  --u-nav:clamp(58px,8.4svh,76px); --u-hero:clamp(150px,21svh,208px);
+  --u-shadow:0 3px 7px #18366105,0 1px 2px #18366105;
+  margin:0; background:var(--paper); color:var(--ink); font-family:var(--os-font-system);
+  -webkit-font-smoothing:antialiased;
+}
+@media (prefers-color-scheme:dark) {
+  body[data-utility] {
+    --os-bg:#091221; --os-surface:#111f34; --os-line:#2b3b54; --os-soft:#1b3457;
+    --os-ink:#f0f6ff; --os-muted:#afc1d9; --os-accent:#91bbff;
+  }
+}
+[data-utility] :is(button,input,select) { font-family:inherit }
+[data-utility] :focus-visible { outline:3px solid var(--accent); outline-offset:2px }
+body[data-utility]>nav[aria-label="Site navigation"] {
+  display:flex; position:relative; z-index:100; align-items:center; overflow:visible;
+  width:100%; max-width:none; margin:0; gap:clamp(14px,2.4vw,38px); padding:0 max(4%,(100% - 1440px)/2);
+  min-height:var(--u-nav); height:auto; box-sizing:border-box; border-bottom:1px solid var(--line);
+  background:var(--os-surface); box-shadow:none; border-radius:0; backdrop-filter:none;
+}
+body[data-utility] .os-brand {
+  display:inline-flex; align-items:center; gap:8px; padding:0; margin:0 auto 0 0;
+  font:850 clamp(21px,1.85vw,29px)/1.2 Inter,Arial,sans-serif;
+  color:var(--ink)!important; text-decoration:none;
+}
+[data-utility] .os-brand .os-brand__text { display:inline; font:inherit; color:inherit; letter-spacing:-.065em }
+[data-utility] .utility-mark { width:1.4em; height:1.25em; color:var(--accent) }
+body[data-utility]>nav .nav-icon {
+  display:inline-flex; justify-content:center; align-items:center; gap:8px; width:auto; min-height:44px;
+  padding:0; font:620 14px Inter,Arial,sans-serif; color:var(--muted); text-decoration:none;
+}
+body[data-utility]>nav .nav-icon:hover { color:var(--accent)!important; background:transparent!important }
+[data-utility]>nav .nav-icon::after { content:attr(aria-label) }
+body[data-utility]>nav .nav-icon svg { width:19px; height:19px }
+[data-utility] nav .nav-language summary { border:1px solid var(--line); background:var(--os-surface); font-size:13px; font-weight:650 }
+[data-utility] nav .nav-language__list { position:absolute; right:0; top:calc(100% + 5px); background:var(--os-surface) }
+body[data-utility] nav .nav-language__list a:hover { color:var(--accent)!important; background:var(--os-soft) }
+
+/* Reuse the local social image and dynamic week totals from the calendar. */
+[data-utility] :is(.utility-banner,.page-hero) {
+  display:flex; align-items:center; margin:var(--u-gap) auto 0; width:var(--u-width);
+  min-height:var(--u-hero); padding:18px clamp(18px,2.8vw,44px);
+  border-radius:20px; color:white; border:0; box-sizing:border-box;
+  background:linear-gradient(96deg,#071d39 8%,#071d39ed 32%,#071d3960 72%,#071d3944),
+    url(/content/categories/culture/tradition/events/img/sydney-new-years-eve-hero-1200.webp) center 48%/cover;
+}
+[data-utility] .page-hero { display:grid; gap:6px }
+[data-utility] .utility-banner .hero-inner {
+  display:flex; flex-wrap:nowrap; align-items:center; gap:20px; justify-content:space-between; width:100%;
+}
+[data-utility] :is(.utility-banner,.page-hero) :is(.kicker,.hero-kicker),
+[data-utility] .page-hero>span {
+  display:block; color:var(--lime); letter-spacing:.12em; text-transform:uppercase; font-size:12px; font-weight:760;
+}
+[data-utility] :is(.utility-banner,.page-hero) h1, [data-utility] .shopping-brief .hero-title {
+  display:block; width:fit-content; margin:6px 0; padding-inline:3px;
+  color:inherit; font:400 clamp(42px,4.6vw,74px)/1.1 Anton,Impact,sans-serif;
+  letter-spacing:-.01em; transform:skewX(-8deg); text-transform:uppercase;
+}
+[data-utility] .utility-banner em { color:var(--lime); font-style:normal }
+[data-utility] :is(.utility-banner,.page-hero) p { margin:6px 0 0; font-size:14px; max-width:63ch; line-height:1.42; color:white }
+[data-utility] .utility-banner .week-card {
+  border-radius:14px; padding:14px 20px; background:#071d39de; border:1px solid #ffffff59; color:white;
+  margin:0; min-width:fit-content;
+}
+[data-utility] .utility-banner .week-card span { color:var(--lime); font-size:12px; font-weight:650 }
+[data-utility] .utility-banner .week-card strong { font-size:18px; font-weight:730; line-height:1.2 }
+[data-utility]>.event-view-switcher {
+  position:static; width:var(--u-width); display:flex; justify-content:flex-start; margin:0 auto; padding:0;
+  background:none; border-bottom:1px solid var(--line); gap:24px; backdrop-filter:none;
+}
+[data-utility]>.event-view-switcher a {
+  background:none; color:var(--muted); border:0; padding:0 12px; min-height:54px;
+  font-weight:640; font-size:15px; border-radius:0;
+}
+[data-utility]>.event-view-switcher a:is(.active,:hover) {
+  color:var(--accent); background:transparent; box-shadow:inset 0 -3px currentColor;
+}
+[data-utility] main.events-frame {
+  display:grid; grid-template-columns:minmax(235px,26%) minmax(0,1fr); width:var(--u-width);
+  height:calc(100dvh - var(--u-nav) - var(--u-hero) - 3 * var(--u-gap) - 55px);
+  min-height:340px; margin:var(--u-gap) auto; gap:var(--u-gap);
+}
+[data-utility] main.events-frame :is(.events-frame__rail,.events-frame__panel) {
+  min-width:0; min-height:0; align-self:stretch; position:relative; top:auto;
+  max-height:none; overflow:auto; border:1px solid var(--line); background:var(--os-surface);
+  border-radius:17px; box-shadow:var(--u-shadow); scrollbar-width:thin;
+}
+[data-utility] .events-frame .rail-stack { padding:12px }
+[data-utility] .events-frame .rail-card { gap:9px; background:var(--paper); border-radius:12px; border-color:var(--line) }
+[data-utility] .events-frame .rail-card>span { font-size:12px; letter-spacing:.055em; font-weight:680 }
+[data-utility] .events-frame .rail-card strong { font-weight:720; letter-spacing:-.035em }
+[data-utility] .events-frame .toolbar .filters { position:static; background:none; box-shadow:none; border:0 }
+[data-utility] .events-frame .filter-toggle-btn { min-height:48px; padding:12px 16px; color:var(--accent); font-size:15px }
+[data-utility] .events-frame .filter-btn { font-size:12px; font-weight:620; min-height:32px }
+[data-utility] .events-frame .filter-btn:is(.active,:hover),
+[data-utility] .events-frame .week-nav a:is(.active,:hover),
+[data-utility] .year-toggle::before { color:white; background:#1255e7; border-color:#1255e7 }
+[data-utility] .events-frame__panel .week-nav {
+  background:var(--paper); color:var(--ink); box-shadow:none; border:0; justify-content:center; padding:8px 12px;
+}
+[data-utility] .events-frame__panel .week-nav a { color:var(--ink); border:1px solid var(--line); background:var(--os-surface); font-weight:650 }
+[data-utility] .events-frame .year-toggle { font-size:16px; font-weight:720; box-shadow:none }
+[data-utility] .events-frame .month-title { font-weight:700; letter-spacing:.04em }
+[data-utility] .events-grid { gap:14px }
+[data-utility] .events-grid .event-card { border-radius:14px; box-shadow:var(--u-shadow) }
+[data-utility] .events-grid .card-title { font-size:16px; font-weight:710; letter-spacing:-.025em }
+[data-utility] .events-grid .event-card:hover { border-color:var(--accent) }
+[data-utility] .events-frame .event-tile { color:white }
+
+/* Keep the recipe controls, filters and local list storage intact. */
+[data-utility="shopping"] { --location-theme:var(--accent); --location-ink:var(--ink); --location-muted:var(--muted) }
+[data-utility="shopping"] .top-menu .nav-back { display:none }
+[data-utility="shopping"] .shopping-slide { width:var(--u-width); margin-inline:auto; color:var(--ink); border-radius:18px }
+[data-utility="shopping"] .shopping-brief .hero-title { font-size:clamp(34px,4.4vw,58px) }
+[data-utility="shopping"] .shopping-brief .kicker { font-weight:720; color:var(--accent) }
+[data-utility="shopping"] :is(.country-panel-card,.country-kpi,.shopping-hero-image) { border-radius:14px; box-shadow:var(--u-shadow) }
+[data-utility="shopping"] .shopping-kpis .country-kpi strong { color:var(--accent); font-weight:750 }
+[data-utility="shopping"] .shopping-brief .hero-text { font-size:16px; line-height:1.45 }
+[data-utility="missing"] .error-code { font:400 clamp(80px,16vw,160px)/1.15 Anton,Impact,sans-serif; transform:skewX(-8deg); color:var(--accent) }
+body[data-utility="missing"] .os-brand { margin:0 auto 28px }
+[data-utility="missing"] .links a { font-weight:670; padding:14px 20px; border-radius:10px }
+[data-utility="missing"] .btn-primary { background:var(--lime); color:#071d39 }
+@media(max-width:980px) {
+  body[data-utility] { --u-width:95% }
+  body[data-utility]>nav[aria-label="Site navigation"] { gap:10px; padding-inline:2.5% }
+  body[data-utility]>nav .nav-icon { width:44px }
+  [data-utility]>nav .nav-icon::after { display:none }
+  [data-utility] .utility-banner p { font-size:13px }
+}
+@media(max-width:760px) {
+  body[data-utility] { --u-width:calc(100% - 24px); --u-nav:54px; --u-gap:10px; --u-hero:0px }
+  body[data-utility]>nav[aria-label="Site navigation"] { gap:0; padding:5px 10px; flex-wrap:wrap }
+  body[data-utility]>nav .os-brand { font-size:19px; gap:6px }
+  [data-utility] .nav-language summary { min-height:44px; min-width:44px }
+  [data-utility] :is(.utility-banner,.page-hero) { border-radius:16px; padding:16px; background-position:58% 50% }
+  [data-utility] .utility-banner .hero-inner { display:grid; grid-template-columns:1fr; gap:5px }
+  [data-utility] .utility-banner .week-card { min-width:0; display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; padding:8px 10px }
+  [data-utility] .utility-banner .week-card strong { font-size:14px }
+  [data-utility] .utility-banner .week-card span { margin:0; letter-spacing:.015em }
+  [data-utility]>.event-view-switcher { gap:4px }
+  [data-utility]>.event-view-switcher a { flex:1; font-size:14px; min-height:48px }
+  [data-utility] main.events-frame { display:block; height:auto; overflow:visible; min-height:0 }
+  [data-utility] main.events-frame :is(.events-frame__rail,.events-frame__panel) { overflow:visible; min-height:0; height:auto; box-shadow:none }
+  [data-utility] main.events-frame .events-frame__rail:has(.rail-stack):not(:has(.filters)) { display:none }
+  [data-utility] .events-frame__panel .week-nav { padding:6px; gap:5px }
+  [data-utility] .events-frame__panel .week-nav a { min-width:0; padding:0 5px; min-height:44px }
+  [data-utility] .events-frame .filter-btn { min-height:44px }
+  [data-utility] .events-frame .events-grid { grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr)) }
+  [data-utility="shopping"] .nav-divider { flex-basis:100%; height:0 }
+  [data-utility="shopping"] .top-menu .nav-pill { flex:1; justify-content:center; font-size:13px; min-height:44px }
+}
+@media(max-width:350px) {
+  body[data-utility]>nav .os-brand .os-brand__text { display:none }
+  [data-utility] .utility-banner h1 { font-size:36px }
+}

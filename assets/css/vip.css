@@ -1,0 +1,57 @@
+/* The full text stays in native disclosures, including when scripting is disabled. */
+.detail .vip-answer {
+  display:block;
+  margin-block:12px;
+  padding-block:6px 12px;
+  border-bottom:1px solid var(--edge);
+}
+.vip-answer summary {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  min-height:44px;
+  gap:10px;
+  font-weight:720;
+  font-size:16px;
+  line-height:1.35;
+  color:var(--ink);
+  letter-spacing:-.02em;
+}
+.vip-answer summary::after { content:'+'; font-size:20px; color:var(--blue) }
+.vip-answer[open] summary::after { content:'−' }
+.vip-answer p { white-space:pre-line }
+.vip-answer .vip-partners { margin-top:8px }
+.vip-partners small { font-size:12px; margin:0 0 8px }
+.vip-facts { max-width:100%; overflow-wrap:anywhere; padding:10px 16px; margin:0 0 14px; background:var(--soft); border-radius:12px; list-style:none }
+.vip-facts li { padding:5px 0 }
+.vip-table { overflow-x:auto; margin:16px 0; max-width:100% }
+.vip-table caption { text-align:left; font-weight:740; padding:6px 0 }
+.vip-table table { width:100%; table-layout:auto }
+.vip-table td,.vip-table th { min-width:4.5em; overflow-wrap:anywhere }
+.vip-table td:first-child,.vip-table th:first-child { min-width:3.5em }
+.vip-table img { display:inline-block; margin-right:3px; vertical-align:middle }
+.vip-feature strong { text-wrap:balance }
+.vip-feature strong,.vip-feature p,.vip-answer .in-detail { overflow-wrap:anywhere }
+.detail .vip-answer[open] { grid-column:auto }
+.detail .vip-answer summary { flex-direction:row; padding:0; text-align:left; justify-content:space-between }
+.detail .vip-answer p,.detail .vip-answer .vip-partners { text-align:left }
+.detail .in-detail { min-height:44px; padding-inline:4px }
+@media (min-width:961px) {
+  /* A single destination stacks vertically. Don't use the SVG's intrinsic
+     height as its flex basis. Match the ordinary two-destination badge. */
+  .stay .destination:only-child > .badge {
+    --stay-icon:clamp(40px,3.4vw,55px);
+    width:var(--stay-icon);
+    height:var(--stay-icon);
+    min-height:0;
+  }
+}
+@media (max-width:700px) {
+  /* A closed flex disclosure can still reserve the list's inline padding.
+     Opening it natively or moving the detail into the dialog restores it. */
+  details[data-title]:not([open]) > .detail { display:none }
+  .os-slide .detail .vip-answer summary { font-size:15px; min-height:44px }
+  .event-tablist:has(a:nth-child(7)) { gap:4px }
+  [data-os-page-type=city] .hero .actions .hotel-suffix { display:none }
+  .vip-feature strong { font-size:clamp(16px,4.6vw,20px) }
+}
