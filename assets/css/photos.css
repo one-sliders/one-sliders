@@ -12,8 +12,28 @@
 .photo-nav,.photo-grid:is(.count-1,.count-2,.count-3) { grid-template-rows:minmax(0,1fr) }
 .photo-grid.count-1 { grid-template-columns:1fr }
 .photo-grid:is(.count-2,.count-4) { grid-template-columns:repeat(2,minmax(0,1fr)) }
-.photo-grid.count-5 .photo-tile:first-child { grid-row:span 2 }
-.photos-events:has(>:nth-child(7)) { grid-auto-flow:column; grid-auto-columns:calc((100% - 2 * var(--tile-gap)) / 3); overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin }
+.photo-grid.count-5 .photo-tile:nth-child(6n+1) { grid-row:span 2 }
+.photo-nav-pair { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.photo-grid:not([data-size]):has(>:nth-child(7)) { grid-auto-flow:column; grid-auto-columns:calc((100% - 2 * var(--tile-gap)) / 3); overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin }
+.card:has(.photo-pager) { position:relative }
+.photo-grid[data-size] { touch-action:pan-y pinch-zoom }
+.photo-grid[data-size] ~ p,.photos-resorts ~ .answer-art,.photos-resorts ~ p { display:none }
+.photo-pager {
+  position:absolute; right:var(--pad); bottom:calc(var(--pad)*.6 - 3px);
+  display:flex; align-items:center; gap:6px; color:var(--muted);
+  font-size:12px; font-weight:660; font-variant-numeric:tabular-nums;
+}
+.photo-pager button {
+  display:grid; place-items:center; height:31px; width:31px; color:var(--blue);
+  background:var(--soft); border-radius:50%;
+}
+.photo-pager button:hover { outline:1px solid currentColor }
+.photo-pager .icon { width:16px; height:16px }
+.photo-grid[data-size] ~ details > summary { width:fit-content; max-width:calc(100% - 116px) }
+.photo-grid[data-size] ~ details[open] + .photo-pager { position:static; justify-content:flex-end }
+.photos-resorts { margin-bottom:8px }
+.photos-resorts ~ .dir-read > summary { white-space:nowrap; width:max-content; max-width:none }
+.photos-taste ~ p,.photos-dates ~ p { display:none }
 .photo-grid ~ .feature,.photo-nav ~ .site-photo,.photo-grid ~ .site-photo,
 .photo-grid:not(.count-1) ~ p,.photo-event-meta ~ p { display:none }
 .site-feature>p.photo-event-meta { font-size:clamp(13px,1vw,16px); -webkit-line-clamp:2 }
@@ -139,6 +159,12 @@
 .photo-caption p { font-size:15px; line-height:1.5; color:var(--muted); margin-top:6px }
 .photo-caption a { display:inline-flex; gap:5px; margin-top:10px; align-items:center; color:var(--blue); font-weight:660; font-size:14px }
 @media(max-width:700px) {
+  #overview.os-slide:has(.photos-resorts) { grid-template-columns:minmax(0,1fr) }
+  .os-slide .card.answer:has(.photos-resorts) { padding:12px 14px 9px; gap:7px }
+  .photos-resorts { margin:0 }
+  .photo-grid[data-size] ~ details > summary { min-height:38px; max-width:calc(100% - 128px) }
+  .photo-pager { bottom:9px }
+  .photo-pager button { width:36px; height:36px }
   .photo-grid { flex:none; height:clamp(190px,52vw,286px); scroll-margin-top:100px }
   .photo-grid:is(.count-1,.count-2,.count-3) { height:clamp(126px,39vw,210px) }
   .photo-nav { flex:none; height:clamp(87px,26vw,130px) }

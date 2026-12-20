@@ -2,15 +2,46 @@
 (() => {
   'use strict';
   const dialog = document.createElement('dialog');
-  if (!dialog.showModal) return;
-  // A long event strip scrolls horizontally within its own slide.
-  const events = document.querySelector('.photos-events');
-  if (events && events.children.length > 6) {
-    events.addEventListener('touchstart', e => e.stopPropagation(), {passive:true});
-  }
-  const tiles = [...document.querySelectorAll('.photo-grid .photo-tile[aria-haspopup="dialog"]')];
-  if (!tiles.length) return;
   const icon = name => '<svg class="icon" aria-hidden="true"><use href="#i-'+name+'"></use></svg>';
+  for (const grid of document.querySelectorAll('.photo-grid')) {
+    const items = [...grid.children];
+    if (items.length<=6) continue;
+    const pages = Math.ceil(items.length/6);
+    let page = 0, start;
+    const bar = document.createElement('div');
+    bar.className = 'photo-pager';
+    bar.innerHTML = '<button type="button" data-photo-prev aria-label="Previous photos">'+icon('back')+
+      '</button><span aria-live="polite"></span><button type="button" data-photo-next aria-label="Next photos">'+icon('next')+'</button>';
+    const [prev,next] = bar.querySelectorAll('button');
+    for (const button of [prev,next]) button.setAttribute('aria-controls',grid.id);
+    grid.closest('.card').append(bar);
+    function show(index) {
+      page = (index+pages)%pages;
+      const first = page*6, size = Math.min(6,items.length-first);
+      for (let i=0;i<items.length;i++) items[i].hidden = i<first || i>=first+size;
+      grid.classList.replace('count-'+(grid.dataset.size||6),'count-'+size);
+      grid.dataset.size = size;
+      bar.querySelector('span').textContent = (page+1)+' / '+pages;
+    }
+    prev.addEventListener('click',()=>show(page-1));
+    next.addEventListener('click',()=>show(page+1));
+    grid.addEventListener('touchstart',e=>{
+      e.stopPropagation();
+      start = e.touches.length===1 ? e.touches[0] : null;
+    },{passive:true});
+    grid.addEventListener('touchend',e=>{
+      if (!start || e.touches.length) return;
+      const dx = e.changedTouches[0].clientX-start.clientX;
+      const dy = e.changedTouches[0].clientY-start.clientY;
+      if (Math.abs(dx)>50 && Math.abs(dx)>2*Math.abs(dy)) show(page+(dx<0?1:-1));
+      start = null;
+    },{passive:true});
+    show(0);
+  }
+  window.addEventListener('hashchange',reveal);
+  reveal();
+  const tiles = [...document.querySelectorAll('.photo-grid .photo-tile[aria-haspopup="dialog"]')];
+  if (!dialog.showModal || !tiles.length) return;
   dialog.id = 'photo-view';
   dialog.setAttribute('aria-labelledby','photo-title');
   dialog.innerHTML =
@@ -91,6 +122,4 @@
       target.scrollIntoView({block:'nearest'});
     }
   }
-  window.addEventListener('hashchange', reveal);
-  reveal();
 })();
