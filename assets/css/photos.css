@@ -1,0 +1,151 @@
+/* The guide and all its full answers remain available in the native reader. */
+.photo-grid,.photo-nav {
+  --tile-gap:clamp(5px,.54vw,9px);
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-rows:repeat(2,minmax(0,1fr));
+  gap:var(--tile-gap);
+  flex:1 1 0;
+  min-height:0;
+  min-width:0;
+}
+.photo-nav,.photo-grid:is(.count-1,.count-2,.count-3) { grid-template-rows:minmax(0,1fr) }
+.photo-grid.count-1 { grid-template-columns:1fr }
+.photo-grid:is(.count-2,.count-4) { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.photo-grid.count-5 .photo-tile:first-child { grid-row:span 2 }
+.photos-events:has(>:nth-child(7)) { grid-auto-flow:column; grid-auto-columns:calc((100% - 2 * var(--tile-gap)) / 3); overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin }
+.photo-grid ~ .feature,.photo-nav ~ .site-photo,.photo-grid ~ .site-photo,
+.photo-grid:not(.count-1) ~ p,.photo-event-meta ~ p { display:none }
+.site-feature>p.photo-event-meta { font-size:clamp(13px,1vw,16px); -webkit-line-clamp:2 }
+.photo-nav { min-height:70px }
+.photo-tile {
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+  isolation:isolate;
+  min-width:0;
+  min-height:0;
+  overflow:hidden;
+  border-radius:10px;
+  background:#182a45;
+  scroll-snap-align:start;
+  text-decoration:none;
+}
+.photo-tile > img {
+  z-index:-2;
+  position:absolute;
+  inset:0;
+  height:100%;
+  width:100%;
+  object-fit:cover;
+  border-radius:0;
+}
+.photo-tile::before {
+  content:"";
+  z-index:-1;
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,rgba(4,12,27,.88),rgba(4,12,27,.54) 28%,transparent 77%);
+}
+.photo-tile > span {
+  margin:0 clamp(6px,.68vw,12px) clamp(6px,.58vw,10px);
+  font-size:clamp(12px,1vw,15px);
+  font-weight:680;
+  line-height:1.19;
+  letter-spacing:-.01em;
+  color:white;
+  text-shadow:0 1px 3px #0009;
+  overflow-wrap:anywhere;
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:3;
+  overflow:hidden;
+}
+.photo-tile:focus-visible { outline:3px solid var(--blue); outline-offset:2px }
+.photo-tile:is(:hover,:focus-visible)::before { background:linear-gradient(0deg,#03112ce6,transparent 90%) }
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+  .photo-tile img { transition:transform .23s ease-out }
+  .photo-tile:hover img { transform:scale(1.05) }
+}
+#see .lead-card:has(.photos-see) h3 { margin-bottom:10px }
+#see .photos-see ~ .more summary { border:0; padding-top:0; min-height:30px }
+#panel-food .site-list:has(.photos-drinks) {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  gap:8px;
+}
+.photos-drinks.count-3 {
+  grid-area:2/1/3/-1;
+  grid-template-columns:1fr;
+  grid-template-rows:repeat(3,minmax(0,1fr));
+}
+#panel-food .site-list:has(.photos-drinks)>h3,
+.photos-drinks ~ .site-question summary .badge,
+.photos-drinks ~ .site-question small,
+.photos-drinks ~ .route-row :is(.badge,small) { display:none }
+.photos-drinks ~ .site-question { grid-area:1/1/2/-1 }
+.photos-drinks ~ .site-question > summary { min-height:0; padding:0 }
+.photos-drinks ~ .site-question b { font-size:clamp(16px,1.36vw,22px); letter-spacing:-.035em; font-weight:735 }
+.photos-drinks ~ .site-question > summary > .icon { margin-left:0; width:16px }
+#panel-food .photos-drinks ~ .route-row { border:0; padding-block:0; min-height:25px; color:var(--blue); gap:4px }
+.photos-drinks ~ .route-row .icon { margin:0; width:14px }
+.photos-drinks ~ .route-row:last-child { justify-content:flex-end }
+.photos-drinks .photo-tile {
+  display:grid;
+  grid-template-columns:31% auto;
+  grid-template-rows:1fr 1fr;
+  gap:0 10px;
+  background:var(--bg);
+  align-items:center;
+}
+.photos-drinks .photo-tile img { width:31% }
+.photos-drinks .photo-tile::before { display:none }
+.photos-drinks .photo-tile span {
+  grid-column:2;
+  align-self:end;
+  color:var(--ink);
+  text-shadow:none;
+  margin:0 6px 1px 0;
+  font-size:clamp(13px,1.1vw,17px);
+  -webkit-line-clamp:1;
+}
+.photos-drinks .photo-tile::after {
+  content:attr(data-note);
+  grid-area:2/2;
+  align-self:start;
+  margin-right:8px;
+  font-size:clamp(12px,.94vw,15px);
+  color:var(--muted);
+  line-height:1.35;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.photos-drinks .photo-tile:is(:hover,:focus-visible) { background:var(--soft) }
+#photo-view { width:min(540px,94vw); overscroll-behavior:contain }
+#photo-view::backdrop { background:#020b1dc9 }
+#photo-view header { padding:10px 16px; font-weight:650; font-size:14px }
+#photo-view header span { color:var(--muted); font-variant-numeric:tabular-nums }
+.photo-stage { position:relative; display:grid; background:#081324; touch-action:pan-y pinch-zoom }
+.photo-stage img { display:block; width:100%; max-height:55svh; object-fit:contain }
+#photo-view button { display:grid; place-items:center; border-radius:50%; width:44px; height:44px; cursor:pointer }
+.photo-stage button { position:absolute; top:50%; transform:translateY(-50%); color:#fff; background:#051127ad }
+.photo-stage button:hover { background:#051127e6 }
+.photo-stage [data-prev] { left:10px }
+.photo-stage [data-next] { right:10px }
+.photo-caption { padding:18px 22px 21px }
+.photo-caption h2 { line-height:1.2; overflow-wrap:anywhere; text-wrap:balance }
+.photo-caption p { font-size:15px; line-height:1.5; color:var(--muted); margin-top:6px }
+.photo-caption a { display:inline-flex; gap:5px; margin-top:10px; align-items:center; color:var(--blue); font-weight:660; font-size:14px }
+@media(max-width:700px) {
+  .photo-grid { flex:none; height:clamp(190px,52vw,286px); scroll-margin-top:100px }
+  .photo-grid:is(.count-1,.count-2,.count-3) { height:clamp(126px,39vw,210px) }
+  .photo-nav { flex:none; height:clamp(87px,26vw,130px) }
+  .photo-tile { border-radius:8px }
+  .photos-drinks.count-3 { height:192px }
+  #panel-food .photos-drinks ~ .route-row,#see .photos-see ~ .more summary { min-height:34px }
+  .photo-caption { padding:15px 17px 18px }
+  .photo-caption h2 { font-size:19px }
+  .photo-caption p { font-size:14px }
+}
